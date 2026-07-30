@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Society — Automations get built here.</title>
+<meta name="description" content="A members' society for people who build with n8n, Make and AI agents. Live builds, workflow teardowns, and a library you can import from on Monday morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,600&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* ============================================================
+   Design tokens — AI Automation Society brand guidelines v1.0
+   Palette, type scale, button levels and motion all come from
+   brand_assets/ (plates 03, 04 and 06)
+   ============================================================ */
+:root{
+  /* ── brand palette ─────────────────────────────────────── */
+  --lacquer:#1B100E;
+  --soot:#120A09;
+  --minium:#DE4B22;
+  --minium-hi:#F06736;
+  --minium-lo:#A83115;
+  --gold:#D2A34A;
+  --gold-hi:#EFDCA4;
+  --gold-lo:#A9762C;
+  --gold-ink:#8A5E1F;   /* gold leaf, darkened only where it has to carry text on bone */
+  --verdigris:#3C7A6E;
+  --verdigris-ink:#2F6459;   /* the cool counterweight, deep enough to set type in */
+  --ash:#D9D2C6;
+  --bone:#F2EDE3;
+  --bone-hi:#FAF7F0;
+
+  /* ── ground-aware roles ────────────────────────────────── */
+  --ink:var(--lacquer);
+  --muted:rgba(27,16,14,.64);
+  --subtle:rgba(27,16,14,.44);
+  --hair:rgba(27,16,14,.13);
+  --hair-gold:rgba(169,118,44,.28);
+
+  --on-dark-muted:rgba(217,210,198,.60);
+  --on-dark-subtle:rgba(217,210,198,.40);
+  --hair-dark:rgba(217,210,198,.13);
+
+  /* ── type ──────────────────────────────────────────────── */
+  --display:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --util:"JetBrains Mono",ui-monospace,Consolas,monospace;
+
+  /* ── one spacing scale, used everywhere ────────────────── */
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
+  --gutter:30px;
+  --section-y:97px;
+
+  /* ── 2 px radius: printed, not pill-shaped ─────────────── */
+  --r:2px;
+
+  /* ── layered, warm-tinted elevation ────────────────────── */
+  --shadow-1:0 1px 2px rgba(27,16,14,.06), 0 1px 1px rgba(27,16,14,.04);
+  --shadow-2:0 2px 5px rgba(27,16,14,.06), 0 8px 18px -8px rgba(27,16,14,.16);
+  --shadow-3:0 1px 2px rgba(27,16,14,.07), 0 12px 28px -10px rgba(27,16,14,.18), 0 30px 60px -30px rgba(222,75,34,.24);
+  --shadow-float:0 2px 6px rgba(18,10,9,.10), 0 18px 40px -16px rgba(18,10,9,.30);
+
+  --spring:cubic-bezier(.2,.9,.3,1.25);
+  --out:cubic-bezier(0,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;border:0 solid var(--hair);margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+body{
+  position:relative;
+  background:var(--bone);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+::selection{background:var(--minium);color:#FFF1E4}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px;border-radius:var(--r)}
+.on-dark :focus-visible{outline-color:var(--gold-hi)}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.wrap{width:100%;max-width:915px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+@media (min-width:1100px){
+  :root{--gutter:40px}
+  .wrap{max-width:1120px}
+}
+
+/* ============================================================
+   Type scale — plate 04.
+   Display and section: Bodoni Moda.  Body: Archivo.  Label: mono.
+   ============================================================ */
+.h1{
+  font-family:var(--display);
+  font-size:clamp(40px,7.6vw,68px);
+  line-height:1.08;
+  letter-spacing:-.03em;
+  font-weight:600;
+}
+.h1 em{font-style:italic;font-weight:600;color:var(--verdigris-ink)}
+.h2{
+  font-family:var(--display);
+  font-size:clamp(31px,5.8vw,52px);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  font-weight:600;
+}
+.h3{font-family:var(--display);font-size:25px;line-height:1.24;letter-spacing:-.02em;font-weight:600}
+.lead{font-size:20px;line-height:1.62;color:var(--muted);font-weight:400}
+.lead--hero{font-size:21.5px;line-height:1.7;max-width:700px}
+.lead strong{font-weight:600;color:var(--ink)}
+@media (max-width:860px){.brk{display:none}}
+
+/* mono utility label — 11 / +0.22 em / uppercase */
+.label{
+  font-family:var(--util);font-size:11px;font-weight:500;line-height:1.4;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);
+}
+.on-dark .label{color:rgba(210,163,74,.78)}
+
+/* signature: gold hairline closing on a minium diamond */
+.rule{display:flex;align-items:center;gap:16px;margin-top:var(--s4)}
+.rule i{display:block;flex:1;height:1px;background:linear-gradient(90deg,rgba(169,118,44,0),rgba(169,118,44,.5))}
+.rule i+i{transform:scaleX(-1)}
+.rule b{width:5px;height:5px;flex:none;transform:rotate(45deg);background:var(--minium);box-shadow:0 0 12px rgba(222,75,34,.55)}
+.on-dark .rule i{background:linear-gradient(90deg,rgba(210,163,74,0),rgba(210,163,74,.5))}
+
+/* ============================================================
+   Buttons — plate 06.  Three levels, 2 px radius.
+   Only transform and opacity move: 1 px up on hover, 1 px down
+   on press, spring easing over 180 ms.
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--body);font-weight:500;letter-spacing:.01em;
+  border-radius:var(--r);white-space:nowrap;
+  background:linear-gradient(180deg,#E7592F,#CE3E1C);color:#FFF1E4;
+  box-shadow:inset 0 1px 0 rgba(255,214,180,.34),
+             0 6px 18px -8px rgba(222,75,34,.6),
+             0 16px 34px -18px rgba(18,10,9,.55);
+  transition:transform .18s var(--spring),box-shadow .18s var(--spring),background-color .18s var(--out);
+}
+.btn:hover{
+  background:linear-gradient(180deg,var(--minium-hi),#D9451F);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,214,180,.5),
+             0 10px 24px -8px rgba(222,75,34,.72),
+             0 20px 40px -18px rgba(18,10,9,.6);
+}
+.btn:active{
+  background:linear-gradient(180deg,#C13B1A,var(--minium-lo));transform:translateY(1px);
+  box-shadow:inset 0 2px 6px rgba(18,10,9,.45);
+}
+.btn--sm{height:38px;padding:0 20px;font-size:14.5px}
+.btn--lg{height:56px;padding:0 30px;font-size:17px}
+.btn--block{height:54px;padding:0 32px;font-size:16.5px;margin-top:var(--s4)}
+.btn .arw{transition:transform .22s var(--spring)}
+.btn:hover .arw{transform:translateX(4px)}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:48px;padding:0 24px;border-radius:var(--r);
+  border:1px solid rgba(210,163,74,.5);color:var(--gold-hi);
+  font-size:16px;font-weight:500;white-space:nowrap;
+  transition:transform .18s var(--spring),box-shadow .18s var(--spring),
+             background-color .18s var(--out),border-color .18s var(--out);
+}
+.btn-secondary:hover{
+  border-color:var(--gold);background:rgba(210,163,74,.10);transform:translateY(-1px);
+  box-shadow:0 10px 24px -14px rgba(210,163,74,.5);
+}
+.btn-secondary:active{background:rgba(210,163,74,.16);transform:translateY(1px);box-shadow:none}
+
+.btn-ghost{
+  display:inline-block;font-size:15.5px;font-weight:500;color:var(--ink);
+  padding:6px 2px;white-space:nowrap;
+  transition:color .18s var(--out),transform .18s var(--spring);
+}
+.btn-ghost::after{
+  content:"";display:block;height:1px;margin-top:4px;background:var(--gold-ink);
+  transform:scaleX(0);transform-origin:left;transition:transform .18s var(--spring);
+}
+.btn-ghost:hover{color:var(--gold-ink)}
+.btn-ghost:hover::after{transform:scaleX(1)}
+.btn-ghost:active{transform:translateY(1px)}
+.on-dark .btn-ghost{color:var(--ash)}
+.on-dark .btn-ghost::after{background:var(--gold)}
+.on-dark .btn-ghost:hover{color:var(--gold-hi)}
+
+/* ============================================================
+   Dark ground — lacquer, three tinted washes, engraved tooth
+   ============================================================ */
+.on-dark{
+  position:relative;
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(222,75,34,.14) 0%, rgba(222,75,34,0) 64%),
+    radial-gradient(60% 44% at 88% 26%, rgba(239,220,164,.06) 0%, rgba(239,220,164,0) 70%),
+    radial-gradient(90% 50% at 6% 84%, rgba(60,122,110,.11) 0%, rgba(60,122,110,0) 62%),
+    linear-gradient(178deg,#22140F 0%, var(--lacquer) 42%, var(--soot) 100%);
+  color:var(--ash);
+}
+.on-dark::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.on-dark>*{position:relative;z-index:1}
+.on-dark .lead{color:var(--on-dark-muted)}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header{padding-top:22px;padding-bottom:22px}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:14px}
+/* light ground takes the one-colour mark: the linework closes into a silhouette */
+.brand .mk{width:46px;height:46px;flex:none;color:var(--lacquer);fill:var(--lacquer)}
+.brand .mk svg{width:100%;height:100%;display:block}
+.on-dark .brand .mk{fill:url(#fire)}
+.brand .wm{
+  font-family:var(--display);font-weight:600;font-size:22px;line-height:1.05;
+  letter-spacing:.005em;color:var(--lacquer);
+}
+.brand .wm small{
+  display:block;font-family:var(--util);font-size:9.5px;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);margin-top:4px;
+}
+.on-dark .brand .wm{
+  background:linear-gradient(184deg,var(--gold-hi) 6%,var(--gold) 50%,var(--gold-lo) 98%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.on-dark .brand .wm small{-webkit-text-fill-color:rgba(217,210,198,.5);color:rgba(217,210,198,.5)}
+.nav-right{display:flex;align-items:center;gap:24px}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  padding-bottom:88px;position:relative;overflow:hidden;
+  /* opaque ground so the shader canvas has something to multiply into,
+     and a static ember for browsers without WebGL */
+  background:
+    radial-gradient(52% 46% at 50% 34%, rgba(222,75,34,.10) 0%, rgba(222,75,34,0) 70%),
+    var(--bone);
+}
+.hero .wrap{position:relative;z-index:1}
+
+/* ── the flame: one sine band, split into three brand hues ──────────── */
+.hero-flame{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  z-index:0;pointer-events:none;
+  mix-blend-mode:multiply;opacity:.6;
+  -webkit-mask-image:radial-gradient(116% 76% at 50% 42%,#000 0%,rgba(0,0,0,.62) 46%,transparent 78%);
+  mask-image:radial-gradient(116% 76% at 50% 42%,#000 0%,rgba(0,0,0,.62) 46%,transparent 78%);
+}
+
+/* the plate the hero copy sits on — the flame runs behind it, not through it */
+.hero-plate{
+  position:relative;margin-top:62px;max-width:860px;
+  padding:52px 54px 48px;
+  background:rgba(250,247,240,.82);
+  -webkit-backdrop-filter:blur(9px) saturate(1.06);
+  backdrop-filter:blur(9px) saturate(1.06);
+  border:1px solid var(--hair-gold);border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(27,16,14,.05),
+             0 20px 48px -26px rgba(27,16,14,.30),
+             0 40px 80px -50px rgba(222,75,34,.22);
+}
+/* the inner hairline of a proof plate */
+.hero-plate::before{
+  content:"";position:absolute;inset:7px;pointer-events:none;
+  border:1px solid rgba(169,118,44,.15);
+}
+.hero-plate>*{position:relative}
+.hero .h1{max-width:15ch}
+.hero-lead{margin-top:30px}
+.hero-cta{margin-top:38px;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.hero-cta .btn-secondary{border-color:rgba(169,118,44,.55);color:var(--gold-ink)}
+.hero-cta .btn-secondary:hover{border-color:var(--gold-ink);background:rgba(169,118,44,.09)}
+.fineprint{margin-top:18px;font-family:var(--util);font-size:11px;letter-spacing:.18em;
+           text-transform:uppercase;color:var(--subtle)}
+
+/* ============================================================
+   Hero showcase — fixed 825×721 stage, scaled by JS
+   ============================================================ */
+.showcase{
+  position:relative;margin-top:58px;aspect-ratio:825/721;border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow-3);isolation:isolate;border:1px solid var(--hair-gold);
+}
+.showcase-inner{position:absolute;top:0;left:0;width:825px;height:721px;transform-origin:top left}
+.showcase img{width:100%;height:100%;object-fit:cover}
+.showcase .tint{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(150deg,rgba(222,75,34,.22),rgba(60,122,110,.18));
+}
+.showcase::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:linear-gradient(to top,rgba(18,10,9,.60),transparent 55%);
+}
+
+.ui{
+  position:absolute;background:var(--bone-hi);border:1px solid var(--hair);
+  border-radius:var(--r);box-shadow:var(--shadow-float);padding:14px 16px;z-index:2;
+}
+.ui-title{font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.ui-label{font-family:var(--util);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle)}
+.ui-num{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.ui-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+        font-size:10px;line-height:1.5;color:var(--muted);padding:3px 0}
+.ui-row b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ui-note{
+  display:flex;gap:7px;border-radius:var(--r);padding:8px 9px;
+  background:rgba(60,122,110,.09);border:1px solid rgba(60,122,110,.28);
+  font-size:9px;line-height:1.5;color:#2C5B52;
+}
+.ui-note svg{flex:none;color:var(--verdigris);margin-top:2px}
+.ui-a{left:4.4%;top:3.6%;width:39%}
+.ui-b{left:59.2%;top:6.6%;width:35.7%}
+.ui-c{left:18.2%;top:47.8%;width:34.6%}
+.ui-d{left:64.2%;top:51.6%;width:29.7%}
+
+/* ============================================================
+   Sections on bone
+   ============================================================ */
+.section{padding-top:var(--section-y);padding-bottom:var(--section-y)}
+.section-head .lead{margin-top:18px;max-width:620px}
+.section-head .label{display:block;margin-bottom:18px}
+
+.proof{margin-top:56px;display:flex;flex-direction:column;gap:28px}
+.proof-card{
+  background:var(--bone-hi);border:1px solid var(--hair);border-radius:var(--r);
+  box-shadow:var(--shadow-2);overflow:hidden;
+  transition:transform .3s var(--spring),box-shadow .3s var(--out);
+}
+.proof-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-3)}
+.proof-visual{background:rgba(27,16,14,.035);border-bottom:1px solid var(--hair);padding:22px}
+.proof-visual .panel{max-width:780px}
+.proof-body{padding:26px 30px 28px}
+.proof-body h3{margin-top:14px}
+.proof-body p{margin-top:12px;font-size:16px;line-height:1.7;color:var(--muted);max-width:58ch}
+
+.panel{background:var(--bone-hi);border:1px solid var(--hair);border-radius:var(--r);
+       padding:16px 18px;box-shadow:var(--shadow-1)}
+.panel-title{font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.metric{font-family:var(--display);font-size:29px;font-weight:600;letter-spacing:-.03em;margin-top:10px}
+.metric small{font-family:var(--util);font-size:11px;font-weight:400;color:var(--subtle);
+              letter-spacing:.14em;text-transform:uppercase}
+
+.bar-row{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:12px}
+.bar-row .nm{width:132px;flex:none;color:var(--muted)}
+.bar-track{flex:1;height:7px;background:rgba(27,16,14,.09);overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--gold-lo),var(--gold))}
+.bar-fill.is-hot{background:linear-gradient(90deg,var(--minium-lo),var(--minium))}
+.bar-fill.is-cool{background:linear-gradient(90deg,#2C5B52,var(--verdigris))}
+.bar-row .vl{width:64px;text-align:right;font-family:var(--util);font-size:11px;
+             font-weight:500;font-variant-numeric:tabular-nums}
+
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);padding:5px 0}
+.kv b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;font-size:13px;font-weight:600;
+     padding-top:10px;border-top:1px solid var(--hair);margin-top:12px}
+.tot .g{color:var(--verdigris)}
+
+/* ============================================================
+   Dark section — the first thirty days
+   ============================================================ */
+.ink-section{padding-top:101px;padding-bottom:102px}
+.step-eyebrow{font-family:var(--util);font-size:12px;font-weight:500;letter-spacing:.22em;
+              text-transform:uppercase;color:rgba(210,163,74,.78)}
+.step-title{font-family:var(--display);font-size:27px;font-weight:600;letter-spacing:-.025em;
+            line-height:1.22;margin-top:12px;color:var(--bone)}
+.step-desc{font-size:16.5px;line-height:1.7;color:var(--on-dark-muted);margin-top:9px;max-width:74ch}
+.step-01{margin-top:58px}
+.step-rule{height:1px;background:var(--hair-dark);margin-top:30px}
+.step-row{padding-top:52px}
+.step-row--first{padding-top:64px}
+
+/* the build tracker panel under step 01 */
+.deck{
+  margin-top:28px;background:var(--bone);border-radius:var(--r);padding:9px;
+  color:var(--ink);
+  box-shadow:0 1px 2px rgba(18,10,9,.4),0 26px 64px -30px rgba(18,10,9,.9);
+}
+.deck-grid{display:grid;grid-template-columns:1fr 1.02fr 1.04fr;gap:14px;align-items:stretch}
+.card{background:var(--bone-hi);border:1px solid var(--hair);border-radius:var(--r);padding:13px 15px;
+      display:flex;flex-direction:column}
+.deck .card .tot{margin-top:auto}
+.card-h{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:-.01em}
+.card-p{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:9px}
+.hint{
+  margin-top:11px;background:rgba(27,16,14,.045);border-radius:var(--r);padding:8px 9px;
+  font-size:10px;color:var(--muted);line-height:1.5;text-align:center;
+}
+.hint a{color:var(--minium);border-bottom:1px solid rgba(222,75,34,.4);
+        transition:color .18s var(--out),border-color .18s var(--out)}
+.hint a:hover{color:var(--minium-lo);border-color:var(--minium-lo)}
+.stat-lg{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.03em}
+.stat-sub{font-family:var(--util);font-size:10px;letter-spacing:.12em;color:var(--subtle)}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:9.5px;color:var(--muted)}
+.legend i{width:6px;height:6px;display:inline-block;margin-right:6px;vertical-align:middle}
+
+.deck-wide{margin-top:12px;background:var(--bone-hi);border:1px solid var(--hair);
+           border-radius:var(--r);overflow:hidden}
+.dw-head{padding:11px 15px;border-bottom:1px solid var(--hair);
+         font-family:var(--display);font-size:12.5px;font-weight:600}
+.dw-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 15px;flex-wrap:wrap}
+.ctl-l,.ctl-r{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted)}
+.switch{width:24px;height:13px;border-radius:999px;background:var(--minium);position:relative;flex:none}
+.switch::after{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:999px;background:#FFF1E4}
+.segbox{display:inline-flex;background:rgba(27,16,14,.05);padding:2px;border-radius:var(--r)}
+.seg{font-family:var(--util);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+     padding:5px 11px;border-radius:var(--r);color:var(--muted)}
+.seg[aria-selected="true"]{background:var(--lacquer);color:var(--gold-hi)}
+.sel{display:inline-flex;align-items:center;gap:6px;font-size:10px;
+     border:1px solid var(--hair);border-radius:var(--r);padding:4px 8px;
+     background:var(--bone-hi);color:var(--muted)}
+.tabs{display:flex;gap:6px;padding:0 15px 8px}
+.tab{flex:none;width:92px;text-align:center;font-family:var(--util);font-size:9px;
+     letter-spacing:.12em;text-transform:uppercase;padding:6px 0;
+     border:1px solid var(--hair);border-radius:var(--r);color:var(--muted)}
+.tab.grow{flex:1;width:auto}
+.tab[aria-selected="true"]{border-color:var(--hair-gold);color:var(--gold-ink)}
+
+.grid-tbl{width:100%;border-collapse:separate;border-spacing:6px 0;font-size:10px;padding:0 15px 10px}
+.grid-tbl th{font-family:var(--util);font-weight:500;font-size:9px;letter-spacing:.12em;
+             text-transform:uppercase;color:var(--subtle);padding:6px 8px;
+             border:1px solid var(--hair);border-radius:var(--r);text-align:center}
+.grid-tbl td{padding:6px 8px;border:1px solid var(--hair);border-radius:var(--r);
+             text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid-tbl td.lbl{text-align:left;color:var(--ink)}
+.grid-tbl td.pct{background:rgba(210,163,74,.12);text-align:left;width:64px;white-space:nowrap}
+.grid-tbl td.plain{border-color:transparent}
+.grid-tbl .focus{border:1.5px solid var(--minium);color:var(--ink)}
+.dw-foot{display:flex;gap:26px;padding:10px 15px 12px;border-top:1px solid var(--hair);flex-wrap:wrap}
+.dw-foot .fl{font-family:var(--util);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+             color:var(--subtle);margin-bottom:6px}
+
+/* ============================================================
+   Audience rail
+   ============================================================ */
+.audience .lead{margin-top:20px;max-width:520px}
+.rail{
+  margin-top:52px;display:flex;gap:22px;overflow-x:auto;padding-bottom:6px;
+  margin-left:calc(var(--gutter)*-1);margin-right:calc(var(--gutter)*-1);
+  padding-left:var(--gutter);padding-right:var(--gutter);
+  scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.job{
+  position:relative;flex:none;width:340px;height:460px;border-radius:var(--r);overflow:hidden;
+  isolation:isolate;background:var(--lacquer);border:1px solid var(--hair-gold);
+  transition:transform .3s var(--spring),box-shadow .3s var(--out);
+}
+.job:hover{transform:translateY(-4px);box-shadow:var(--shadow-3)}
+.job img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.job .tint{position:absolute;inset:0;mix-blend-mode:multiply;
+           background:linear-gradient(170deg,#3A2019,#120A09)}
+.job .shade{position:absolute;inset:0;
+            background:linear-gradient(180deg,rgba(27,16,14,.35) 0%,rgba(18,10,9,.95) 76%)}
+.job .who{position:absolute;left:20px;bottom:22px;z-index:2}
+.job .who b{display:block;font-family:var(--display);font-size:19px;font-weight:600;
+            letter-spacing:-.02em;color:var(--bone)}
+.job .who span{display:block;margin-top:6px;font-family:var(--util);font-size:9.5px;
+               letter-spacing:.2em;text-transform:uppercase;color:rgba(210,163,74,.8)}
+
+/* ============================================================
+   Members
+   ============================================================ */
+.quotes{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{
+  background:var(--bone-hi);border:1px solid var(--hair);border-radius:var(--r);
+  padding:40px 32px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow-1);
+  transition:transform .3s var(--spring),box-shadow .3s var(--out);
+}
+.quote:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.quote p{font-family:var(--display);font-size:23px;line-height:1.36;letter-spacing:-.02em;font-weight:400}
+.quote p::before{content:"“";color:var(--minium);margin-right:1px}
+.quote footer{margin-top:auto;padding-top:28px;border-top:1px solid var(--hair);text-align:right}
+.quote .who{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.quote .role{font-family:var(--util);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+             color:var(--gold-ink);margin-top:6px}
+
+/* ============================================================
+   Membership
+   ============================================================ */
+.price-wrap{margin-top:58px;border-radius:var(--r);overflow:hidden;
+            box-shadow:var(--shadow-3);border:1px solid var(--hair-gold)}
+.price-top{padding:62px 50px 58px;overflow:hidden}
+/* the mark, held clear of the type, on the empty half of the plate */
+.price-seal{
+  position:absolute;right:58px;top:50%;transform:translateY(-50%);
+  width:250px;height:250px;pointer-events:none;opacity:.22;
+  color:var(--soot);fill:url(#fire);
+}
+.price-seal svg{width:100%;height:100%;display:block}
+.plan-name{font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.24em;
+           text-transform:uppercase;color:rgba(210,163,74,.78)}
+.plan-price{margin-top:32px;display:flex;align-items:baseline;gap:10px}
+.plan-price b{font-family:var(--display);font-size:58px;font-weight:700;letter-spacing:-.04em;
+              line-height:1;color:var(--bone)}
+.plan-price i{font-style:normal;font-family:var(--util);font-size:13px;letter-spacing:.16em;
+              text-transform:uppercase;color:var(--on-dark-subtle)}
+.plan-year{margin-top:14px;font-size:15px;color:var(--on-dark-muted)}
+.plan-claim{margin-top:32px;font-family:var(--display);font-size:22px;font-weight:600;
+            letter-spacing:-.025em;color:var(--bone);max-width:24ch;line-height:1.3}
+.price-top .btn-secondary{margin-top:32px}
+.price-bot{background:var(--bone-hi);padding:48px 50px 62px}
+.price-bot>p{font-size:16px;line-height:1.72;color:var(--muted);max-width:68ch}
+.feat{margin-top:24px;list-style:none}
+.feat li{display:flex;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--hair);font-size:15px}
+.feat li:first-child{border-top:0;padding-top:6px}
+.feat svg{flex:none;color:var(--verdigris)}
+
+/* ============================================================
+   Questions
+   ============================================================ */
+.faq{margin-top:40px}
+.faq details{border-top:1px solid var(--hair)}
+.faq details:last-of-type{border-bottom:1px solid var(--hair)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:24px 2px;font-family:var(--display);font-size:23px;font-weight:600;letter-spacing:-.025em;
+  line-height:1.3;transition:color .18s var(--out);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--minium)}
+.faq summary .ic{flex:none;color:var(--gold-ink);transition:transform .22s var(--spring)}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq .ans{padding:0 2px 26px;font-size:16.5px;line-height:1.7;color:var(--muted);max-width:72ch}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer{padding-top:100px;padding-bottom:72px}
+.foot-top{display:flex;align-items:center;justify-content:flex-end;gap:26px;flex-wrap:wrap}
+.foot-top h2{flex:1 1 100%;font-family:var(--display);font-size:clamp(29px,5.8vw,52px);
+             font-weight:600;letter-spacing:-.03em;line-height:1.12;color:var(--bone)}
+.foot-rule{height:1px;background:var(--hair-dark);margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px;padding-top:52px}
+.foot-tag{margin-top:22px;font-family:var(--display);font-size:18px;line-height:1.6;
+          letter-spacing:-.01em;color:var(--on-dark-muted);max-width:28ch}
+.foot-tag em{font-style:italic;color:var(--gold)}
+.foot-col h3{font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.22em;
+             text-transform:uppercase;color:rgba(210,163,74,.7)}
+.foot-col ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:18px}
+.foot-col a{font-size:15.5px;color:var(--on-dark-muted);
+            transition:color .18s var(--out),transform .18s var(--spring);display:inline-block}
+.foot-col a:hover{color:var(--bone);transform:translateX(3px)}
+.legal{grid-column:1}
+.copy{margin-top:52px;padding-top:30px;border-top:1px solid var(--hair-dark);
+      display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+      font-family:var(--util);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--on-dark-subtle)}
+
+/* ============================================================
+   Cookie banner
+   ============================================================ */
+.cookie{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:60;
+  width:min(820px,calc(100vw - 40px));
+  background:var(--bone-hi);border:1px solid var(--hair-gold);border-radius:var(--r);
+  box-shadow:var(--shadow-float);
+  padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.cookie p{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:58ch}
+.cookie .acts{display:flex;align-items:center;gap:12px;flex:none}
+.cookie .ref{
+  height:38px;padding:0 18px;border:1px solid var(--hair);border-radius:var(--r);
+  font-size:14.5px;font-weight:500;
+  transition:background-color .18s var(--out),transform .18s var(--spring),border-color .18s var(--out);
+}
+.cookie .ref:hover{background:rgba(27,16,14,.04);border-color:var(--hair-gold)}
+.cookie .ref:active{transform:translateY(1px)}
+.cookie[hidden]{display:none}
+
+/* ============================================================
+   Scroll reveal — transform and opacity only
+   ============================================================ */
+.rise{opacity:0;transform:translateY(18px);
+      transition:opacity .7s var(--out),transform .7s cubic-bezier(.2,.9,.3,1.05)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:860px){
+  :root{--gutter:22px;--section-y:72px}
+  .brand .mk{width:36px;height:36px}
+  .brand .wm{font-size:18px}
+  .brand .wm small{font-size:8.5px;letter-spacing:.2em}
+  .nav-right{gap:16px}
+  .btn--sm{height:36px;padding:0 16px;font-size:13.5px}
+  .btn-ghost{font-size:14px}
+  .hero .h1{max-width:none}
+  .hero-plate{margin-top:34px;padding:30px 24px 28px}
+  .hero-plate::before{inset:5px}
+  .hero-lead,.hero-cta{margin-top:28px}
+  .deck-grid{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+  .price-top{padding:42px 26px 40px}
+  .price-seal{display:none}
+  .price-bot{padding:32px 26px 38px}
+  .plan-price b{font-size:46px}
+  .foot-grid{grid-template-columns:1fr}
+  .cookie{flex-direction:column;align-items:flex-start;gap:16px;bottom:16px}
+  .ink-section{padding-top:72px;padding-bottom:72px}
+  .step-01{margin-top:52px}
+  .step-row,.step-row--first{padding-top:44px}
+  .job{width:272px;height:392px}
+  .grid-tbl{font-size:9px}
+  .proof-body{padding:22px 22px 24px}
+}
+@media (max-width:640px){
+  /* the lockup drops to mark + name; sign in moves to the footer */
+  .brand .mk{width:34px;height:34px}
+  .brand .wm{font-size:15px;max-width:13ch;line-height:1.15}
+  .brand .wm small{display:none}
+  .site-header .btn-ghost{display:none}
+}
+@media (max-width:560px){
+  .quote p{font-size:19px}
+  .feat li{gap:14px;font-size:14.5px}
+  .deck{padding:8px}
+  .faq summary{font-size:19px}
+  .hero-cta{gap:14px}
+  .hero-cta .btn,.hero-cta .btn-secondary,.btn--block{display:flex;width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ the mark: one plume, drawn once and placed nineteen times ══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#F7E9BC"/>
+      <stop offset="34%"  stop-color="#E4BE68"/>
+      <stop offset="68%"  stop-color="#D98A3C"/>
+      <stop offset="100%" stop-color="#C7381B"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="150" cy="140" r="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#E0562A" stop-opacity=".32"/>
+      <stop offset="55%"  stop-color="#DE4B22" stop-opacity=".09"/>
+      <stop offset="100%" stop-color="#DE4B22" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="quill" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+       vector-effect="non-scaling-stroke">
+      <path d="M0 -4 C-8 -36 -2 -70 16 -96 C26 -68 24 -34 12 -2 Z"/>
+      <path d="M6 -8 C0 -38 4 -66 15 -90" fill="none" opacity=".34" vector-effect="non-scaling-stroke"/>
+    </g>
+
+    <g id="ph-half">
+      <use href="#quill" transform="translate(147 155) rotate(12) scale(1 .98)"/>
+      <use href="#quill" transform="translate(149 151) rotate(24) scale(1 1.08)"/>
+      <use href="#quill" transform="translate(151 147) rotate(37) scale(1 1.14)"/>
+      <use href="#quill" transform="translate(153 143) rotate(50) scale(1 1.12)"/>
+      <use href="#quill" transform="translate(154 139) rotate(63) scale(1 1.00)"/>
+      <use href="#quill" transform="translate(155 135) rotate(76) scale(.98 .87)"/>
+      <use href="#quill" transform="translate(150 188) rotate(168) scale(.85 .92)"/>
+      <use href="#quill" transform="translate(153 186) rotate(148) scale(.85 .86)"/>
+      <use href="#quill" transform="translate(156 183) rotate(128) scale(.80 .76)"/>
+    </g>
+  </defs>
+
+  <symbol id="phoenix" viewBox="0 0 300 300">
+    <rect x="0" y="0" width="300" height="286" fill="url(#ember)" stroke="none"/>
+    <use href="#ph-half"/>
+    <use href="#ph-half" transform="translate(300,0) scale(-1,1)"/>
+    <path d="M150 192 C140 185 135 171 135 157 C135 143 142 132 150 129
+             C158 132 165 143 165 157 C165 171 160 185 150 192 Z"
+          stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <g stroke="currentColor" stroke-width="1.4" fill="none" opacity=".26" stroke-linecap="round">
+      <path d="M145 145 C143 155 143 166 146 176"/>
+      <path d="M155 145 C157 155 157 166 154 176"/>
+    </g>
+    <path d="M143 136 C140 121 142 105 148 95 C144 84 149 72 159 71
+             C167 70 173 77 173 85 L195 88 L172 96
+             C168 101 161 103 156 100 C155 111 156 123 159 136 Z"
+          stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+          vector-effect="non-scaling-stroke"/>
+    <use href="#quill" transform="translate(148 80) rotate(-30) scale(-.44 .50)"/>
+    <use href="#quill" transform="translate(153 74) rotate(-13) scale(-.46 .58)"/>
+    <use href="#quill" transform="translate(160 71) rotate(4)   scale(-.40 .46)"/>
+    <circle cx="165" cy="85" r="2.4" fill="currentColor" stroke="none" opacity=".85"/>
+  </symbol>
+</svg>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AI Automation Society, home">
+      <span class="mk"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#phoenix"/></svg></span>
+      <span class="wm">AI Automation Society<small>Members' guild</small></span>
+    </a>
+    <nav class="nav-right">
+      <a class="btn-ghost" href="#">Sign in</a>
+      <a class="btn btn--sm" href="#membership">Join the Society</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <canvas class="hero-flame" id="hero-flame" aria-hidden="true"></canvas>
+  <div class="wrap">
+   <div class="hero-plate">
+    <h1 class="h1">Automations get built here. <em>Not just discussed.</em></h1>
+
+    <p class="lead lead--hero hero-lead">A members' society for people who build with <strong>n8n, Make and AI agents</strong>. Two live builds a week, teardowns of workflows that already run in production, and a library you can import from on Monday morning.</p>
+
+    <div class="hero-cta">
+      <a class="btn btn--lg" href="#membership">
+        Join the Society
+        <svg class="arw" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn-secondary" href="#inside">See what's inside</a>
+    </div>
+    <p class="fineprint">$49 a month · Leave from your account in one click</p>
+   </div>
+
+    <!-- showcase -->
+    <div class="showcase">
+     <div class="showcase-inner">
+      <img src="https://placehold.co/1650x1442/2a1a14/2a1a14" alt="A member walking through an automation build on a shared screen" width="1650" height="1442">
+      <span class="tint" aria-hidden="true"></span>
+
+      <div class="ui ui-a">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span class="ui-title">Live this week</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A9762C" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg>
+        </div>
+        <div style="margin-top:16px">
+          <div class="ui-row"><span>Wed 18:00 — Inbox triage agent</span><b>n8n</b></div>
+          <div class="ui-row"><span>Thu 15:00 — Teardown: invoice OCR</span><b>Make</b></div>
+          <div class="ui-row"><span>Fri 16:00 — Open office hours</span><b>All</b></div>
+        </div>
+        <div style="text-align:center;margin-top:18px">
+          <div class="ui-label">Recordings kept</div>
+          <div class="ui-num" style="margin-top:4px">Forever</div>
+        </div>
+      </div>
+
+      <div class="ui ui-b">
+        <span class="ui-title">Members</span>
+        <div style="text-align:center;margin-top:38px">
+          <div class="ui-label">Builders inside</div>
+          <div class="ui-num" style="margin-top:6px;font-size:26px">2,418</div>
+          <div class="ui-label" style="margin-top:8px;color:#3C7A6E">+64 this month</div>
+        </div>
+      </div>
+
+      <div class="ui ui-c">
+        <span class="ui-title">Workflow library</span>
+        <div style="margin-top:12px">
+          <div class="ui-row"><span>Lead generation</span><b>128</b></div>
+          <div class="ui-row"><span>Support and inbox</span><b>96</b></div>
+          <div class="ui-row"><span>Content operations</span><b>74</b></div>
+          <div class="ui-row"><span>Finance and admin</span><b>61</b></div>
+        </div>
+        <div class="tot" style="font-size:11px;padding-top:8px;margin-top:10px"><span>Ready to import:</span><span class="g">480</span></div>
+        <div class="ui-note" style="margin-top:11px">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Every template ships with its JSON, the credentials it needs and a five-minute walkthrough.</span>
+        </div>
+      </div>
+
+      <div class="ui ui-d">
+        <span class="ui-title">Hours returned in March</span>
+        <div style="margin-top:10px"><span class="ui-num">1,940h</span> <span class="ui-label">across members</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+          <div style="width:44px;height:44px;border-radius:999px;flex:none;background:conic-gradient(#DE4B22 0 54%,#D2A34A 54% 79%,#3C7A6E 79% 100%)"></div>
+          <div class="legend">
+            <span><i style="background:#DE4B22"></i>1,048h&nbsp; Inbox and support</span>
+            <span><i style="background:#D2A34A"></i>486h&nbsp; Reporting</span>
+          </div>
+        </div>
+        <div class="ui-note" style="margin-top:11px">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Members post their numbers once a build ships. This is what they reported last month.</span>
+        </div>
+      </div>
+     </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INSIDE ============================ -->
+<section class="section" id="inside">
+  <div class="wrap">
+    <div class="section-head rise">
+      <span class="label">What you get</span>
+      <h2 class="h2">Three things you can use<br class="brk"> the same week.</h2>
+      <p class="lead">No feed to scroll and no course to finish. You come in with a process that wastes your week, and you leave with it running.</p>
+      <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    </div>
+
+    <div class="proof">
+      <article class="proof-card rise">
+        <div class="proof-visual">
+          <div class="panel">
+            <div class="panel-title">Workflow library</div>
+            <div class="metric">480 <small>templates, all importable</small></div>
+            <div style="margin-top:16px">
+              <div class="bar-row"><span class="nm">Lead generation</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="vl">128</span></div>
+              <div class="bar-row"><span class="nm">Support and inbox</span><span class="bar-track"><span class="bar-fill" style="width:75%"></span></span><span class="vl">96</span></div>
+              <div class="bar-row"><span class="nm">Content operations</span><span class="bar-track"><span class="bar-fill" style="width:58%"></span></span><span class="vl">74</span></div>
+              <div class="bar-row"><span class="nm">Finance and admin</span><span class="bar-track"><span class="bar-fill" style="width:48%"></span></span><span class="vl">61</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-body">
+          <span class="label">The library</span>
+          <h3 class="h3">Start from a workflow that already runs somewhere.</h3>
+          <p>Every template comes out of a member's production account, not out of a tutorial. Import the JSON, swap the credentials, and read the note on what broke the first time.</p>
+        </div>
+      </article>
+
+      <article class="proof-card rise">
+        <div class="proof-visual">
+          <div class="panel">
+            <div class="panel-title">This week's teardown — invoice OCR to Sheets</div>
+            <div style="margin-top:14px">
+              <div class="bar-row"><span class="nm">Runs per day</span><span class="bar-track"><span class="bar-fill is-cool" style="width:92%"></span></span><span class="vl">1,240</span></div>
+              <div class="bar-row"><span class="nm">Passed first try</span><span class="bar-track"><span class="bar-fill is-cool" style="width:78%"></span></span><span class="vl">78 %</span></div>
+              <div class="bar-row"><span class="nm">Retried, then passed</span><span class="bar-track"><span class="bar-fill" style="width:19%"></span></span><span class="vl">19 %</span></div>
+              <div class="bar-row"><span class="nm">Failed, no branch</span><span class="bar-track"><span class="bar-fill is-hot" style="width:9%"></span></span><span class="vl">3 %</span></div>
+            </div>
+            <div class="ui-note" style="margin-top:14px;font-size:10.5px">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Fix agreed on the call: catch the failed branch, park the invoice, tell the owner in Slack.</span>
+            </div>
+          </div>
+        </div>
+        <div class="proof-body">
+          <span class="label">Teardowns</span>
+          <h3 class="h3">Someone senior reads your build and names what will break.</h3>
+          <p>Post a workflow and it gets opened live on Thursday. Error branches, rate limits, the retry you forgot — said out loud before they cost you a client on a Friday night.</p>
+        </div>
+      </article>
+
+      <article class="proof-card rise">
+        <div class="proof-visual">
+          <div class="panel">
+            <div class="panel-title">Live sessions and rooms</div>
+            <div class="metric">8 <small>live sessions a month</small></div>
+            <div style="margin-top:14px">
+              <div class="kv"><span>Build along, Wednesdays</span><b>90 min</b></div>
+              <div class="kv"><span>Teardown, Thursdays</span><b>60 min</b></div>
+              <div class="kv"><span>Open office hours, Fridays</span><b>60 min</b></div>
+              <div class="kv"><span>Rooms by tool — n8n, Make, agents</span><b>Always open</b></div>
+              <div class="tot"><span>Questions answered within a day:</span><span class="g">94 %</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-body">
+          <span class="label">The room</span>
+          <h3 class="h3">A question at nine gets a working answer by lunch.</h3>
+          <p>Rooms are split by tool, not by topic, so whoever replies has hit your exact node before. Sessions are recorded, and the recordings stay with your membership.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FIRST THIRTY DAYS (dark) ============================ -->
+<section class="ink-section on-dark" id="method">
+  <div class="wrap">
+    <span class="label rise">How it goes</span>
+    <h2 class="h2 rise" style="margin-top:18px;color:#F2EDE3">Your first thirty days.</h2>
+    <p class="lead rise" style="margin-top:22px;max-width:660px">Four steps, in order. Most members ship their first automation in week two and stop doing that job by hand entirely.</p>
+
+    <div class="step-01 rise">
+      <span class="step-eyebrow">Step 01</span>
+      <h3 class="step-title">Pick the one process that eats your week.</h3>
+      <p class="step-desc">Count what it costs you now. The tracker holds that number, so the build has something to be measured against later.</p>
+
+      <div class="deck">
+        <div class="deck-grid">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="card-h">Name the process you want back</div>
+              <p class="card-p">Write it the way you would say it out loud: “sorting the shared inbox every morning”.</p>
+              <div class="hint">⚲ Not sure which one? Start from <a href="#inside">the library</a></div>
+            </div>
+            <div class="card">
+              <div class="card-h">What it costs you now</div>
+              <div style="margin-top:20px"><span class="stat-lg">6h 10m</span> <span class="stat-sub">a week</span></div>
+              <div class="stat-sub" style="margin-top:5px">24h 40m a month, by hand</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">What it costs after the build</div>
+            <div style="margin-top:16px">
+              <span class="stat-lg">1h 05m</span> <span class="stat-sub">a week</span>
+              <div class="stat-sub" style="margin-top:5px">5h 05m returned every week</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:22px">
+              <div style="width:66px;height:66px;border-radius:999px;flex:none;background:conic-gradient(#3C7A6E 0 62%,#D2A34A 62% 84%,#DE4B22 84% 100%)"></div>
+              <div class="legend">
+                <span><i style="background:#3C7A6E"></i>Runs unattended</span>
+                <span><i style="background:#D2A34A"></i>You review edge cases</span>
+                <span><i style="background:#DE4B22"></i>Still done by hand</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">Month one, by the numbers</div>
+            <div style="margin-top:14px">
+              <div class="kv"><span>Workflows shipped</span><b>3</b></div>
+              <div class="kv"><span>Hours returned</span><b>19h 20m</b></div>
+              <div class="kv"><span>Breakages caught in teardown</span><b>4</b></div>
+              <div class="kv"><span>Tool spend added</span><b>$38</b></div>
+            </div>
+            <div class="tot"><span>Net time back:</span><span class="g">17h 40m</span></div>
+            <div class="ui-note" style="margin-top:12px">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Post the number in the wins room when the month closes. That is how the library grows.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-wide">
+          <div class="dw-head">Build tracker — March sprint</div>
+          <div class="dw-ctl">
+            <span class="ctl-l">Show only my builds <span class="switch"></span></span>
+            <span class="segbox" role="tablist" aria-label="Source">
+              <span class="seg" role="tab" aria-selected="false">From library</span>
+              <span class="seg" role="tab" aria-selected="true">My builds</span>
+            </span>
+            <span class="ctl-r">Tool <span class="sel">n8n <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Period">
+            <span class="tab" role="tab" aria-selected="false">This week</span>
+            <span class="tab grow" role="tab" aria-selected="true">This month</span>
+          </div>
+          <table class="grid-tbl">
+            <thead>
+              <tr>
+                <th style="width:96px">Workflow</th>
+                <th style="width:52px">Tool</th>
+                <th style="width:60px">Runs / day</th>
+                <th colspan="2">Failures</th>
+                <th colspan="2">Hours returned</th>
+                <th style="width:72px">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="lbl">Inbox triage agent</td>
+                <td class="focus">n8n</td>
+                <td>310</td>
+                <td class="pct">0.4 %</td><td>1</td>
+                <td class="pct">weekly</td><td>3h 20m</td>
+                <td>Live</td>
+              </tr>
+              <tr>
+                <td class="lbl">Invoice OCR to Sheets</td>
+                <td>Make</td>
+                <td>1,240</td>
+                <td class="pct">3.0 %</td><td>37</td>
+                <td class="pct">weekly</td><td>1h 10m</td>
+                <td>In teardown</td>
+              </tr>
+              <tr>
+                <td class="lbl">Weekly client report</td>
+                <td>n8n</td>
+                <td>4</td>
+                <td class="pct">0.0 %</td><td>0</td>
+                <td class="pct">weekly</td><td>35m</td>
+                <td>Live</td>
+              </tr>
+              <tr>
+                <td class="plain"></td>
+                <td class="plain"></td>
+                <td class="plain"></td>
+                <td class="plain" colspan="2" style="text-align:center">38 caught</td>
+                <td class="plain" colspan="2" style="text-align:center">5h 05m a week</td>
+                <td>19h 20m</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="dw-foot">
+            <div>
+              <div class="fl">Reviewed at</div>
+              <span class="sel">Thursday teardown <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></span>
+            </div>
+            <div>
+              <div class="fl">Shared with</div>
+              <span class="sel">The n8n room <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row step-row--first rise">
+      <span class="step-eyebrow">Step 02</span>
+      <h3 class="step-title">Copy a workflow instead of starting from an empty canvas.</h3>
+      <p class="step-desc">Search the library by tool and by job. Import the closest match, then cut what you do not need — it is faster than building clean, and it fails in fewer places.</p>
+      <div class="step-rule"></div>
+    </div>
+
+    <div class="step-row rise">
+      <span class="step-eyebrow">Step 03</span>
+      <h3 class="step-title">Bring it to a teardown before it touches production.</h3>
+      <p class="step-desc">Twenty minutes on Thursday buys you the error branch, the rate limit and the retry you would otherwise find at two in the morning on a live client account.</p>
+      <div class="step-rule"></div>
+    </div>
+
+    <div class="step-row rise">
+      <span class="step-eyebrow">Step 04</span>
+      <h3 class="step-title">Ship it, then post the numbers.</h3>
+      <p class="step-desc">Runs a day, failure rate, hours returned. Your build goes into the library with those numbers attached, and the next member starts where you finished.</p>
+      <div class="step-rule"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHO IS INSIDE ============================ -->
+<section class="section audience">
+  <div class="wrap">
+    <div class="rise">
+      <span class="label">Who is inside</span>
+      <h2 class="h2" style="margin-top:18px">Built for people who automate<br class="brk"> for a living.</h2>
+      <p class="lead">If someone pays you for the time an automation gives back — yours or theirs — you will recognise the room.</p>
+      <a class="btn btn--block" href="#membership">Join the Society</a>
+    </div>
+
+    <div class="rail" role="list" aria-label="Members by trade">
+      <div class="job" role="listitem">
+        <img src="https://placehold.co/680x920/241611/241611" alt="" aria-hidden="true"><span class="tint"></span><span class="shade"></span>
+        <span class="who"><b>Agency owners</b><span>Delivery without more hires</span></span>
+      </div>
+      <div class="job" role="listitem">
+        <img src="https://placehold.co/680x920/241611/241611" alt="" aria-hidden="true"><span class="tint"></span><span class="shade"></span>
+        <span class="who"><b>Operations leads</b><span>Internal process, in house</span></span>
+      </div>
+      <div class="job" role="listitem">
+        <img src="https://placehold.co/680x920/241611/241611" alt="" aria-hidden="true"><span class="tint"></span><span class="shade"></span>
+        <span class="who"><b>n8n and Make builders</b><span>Client work, paid per build</span></span>
+      </div>
+      <div class="job" role="listitem">
+        <img src="https://placehold.co/680x920/241611/241611" alt="" aria-hidden="true"><span class="tint"></span><span class="shade"></span>
+        <span class="who"><b>Solo consultants</b><span>One person, many clients</span></span>
+      </div>
+      <div class="job" role="listitem">
+        <img src="https://placehold.co/680x920/241611/241611" alt="" aria-hidden="true"><span class="tint"></span><span class="shade"></span>
+        <span class="who"><b>SaaS founders</b><span>Support and onboarding flows</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MEMBERS ============================ -->
+<section class="section">
+  <div class="wrap">
+    <span class="label rise">From the wins room</span>
+    <h2 class="h2 rise" style="margin-top:18px">What members shipped<br class="brk"> after joining.</h2>
+    <div class="quotes">
+      <figure class="quote rise">
+        <p>I stopped selling hours and started selling the workflow. Same client, twice the invoice, a quarter of the work.</p>
+        <footer>
+          <div class="who">Marta Nowak</div>
+          <div class="role">Automation consultant</div>
+        </footer>
+      </figure>
+      <figure class="quote rise">
+        <p>The Thursday teardown found a missing error branch that would have quietly dropped invoices for a month.</p>
+        <footer>
+          <div class="who">Daniel Osei</div>
+          <div class="role">Operations lead, 40-person agency</div>
+        </footer>
+      </figure>
+      <figure class="quote rise">
+        <p>I imported a template on Tuesday and had it running on our own inbox by Wednesday. That was the whole first week.</p>
+        <footer>
+          <div class="who">Jonas Weber</div>
+          <div class="role">Founder, B2B SaaS</div>
+        </footer>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MEMBERSHIP ============================ -->
+<section class="section" id="membership" style="padding-top:84px">
+  <div class="wrap">
+    <div class="rise">
+      <span class="label">Membership</span>
+      <h2 class="h2" style="margin-top:18px">One membership. Everything inside.</h2>
+      <p class="lead" style="margin-top:18px">No tiers, no upsell, no course to buy afterwards. Everything opens the day you join.</p>
+    </div>
+
+    <div class="price-wrap rise">
+      <div class="price-top on-dark">
+        <span class="price-seal" aria-hidden="true"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></span>
+        <div class="plan-name">Society member</div>
+        <div class="plan-price"><b>$49</b><i>per month</i></div>
+        <div class="plan-year">or $470 a year — two months back</div>
+        <div class="plan-claim">Come in with a process. Leave with it running.</div>
+        <a class="btn-secondary" href="#">Join the Society</a>
+      </div>
+      <div class="price-bot">
+        <p>For builders who would rather ship one automation this week than watch nine hours of tutorials about it. Leave whenever you like — access runs to the end of the period you have paid for, and anything you have exported stays with you.</p>
+        <ul class="feat">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>480 importable workflows, each with its JSON and the credentials it needs</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Two live builds a week, recorded and kept for as long as you are a member</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your own workflow torn down on the record, by people who run them at scale</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rooms split by tool — n8n, Make, agents — so answers come from people who use it</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The build tracker, so you can show what an automation actually gave back</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A members' directory, for when a job is bigger than one person</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUESTIONS ============================ -->
+<section class="section" id="faq" style="padding-bottom:96px">
+  <div class="wrap">
+    <span class="label rise">Questions</span>
+    <h2 class="h2 rise" style="margin-top:18px">Before you join.</h2>
+    <div class="faq rise">
+      <details open>
+        <summary>Who is the Society for?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">People who build automations for money or for their own operations: agency owners, operations leads, freelance builders and founders. If you have never opened n8n or Make, start with the library walkthroughs — they assume nothing.</p>
+      </details>
+      <details>
+        <summary>Do I need to know n8n already?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">No. Most members arrive from spreadsheets and Zapier. You import a template, follow the five-minute walkthrough, and ask in the room when something does not connect.</p>
+      </details>
+      <details>
+        <summary>Which tools do the workflows cover?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">Mainly n8n and Make, with a growing set of agent builds on the Claude and OpenAI APIs. Each template says which tool it needs and what it costs to run.</p>
+      </details>
+      <details>
+        <summary>What happens in the live sessions?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">Wednesday is a build along: one workflow, from empty canvas to running, in ninety minutes. Thursday is a teardown of a member's build. Friday is open office hours — bring whatever is stuck.</p>
+      </details>
+      <details>
+        <summary>Can I get my own workflow reviewed?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">Yes. Post it in the teardown queue with what it does and where it fails. The queue usually runs under two weeks, and you can always bring it to Friday office hours sooner.</p>
+      </details>
+      <details>
+        <summary>How much time does it take?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">Two hours in your first week is enough to ship something small. Everything is recorded, so the live sessions are an option, not an obligation.</p>
+      </details>
+      <details>
+        <summary>Can I leave whenever I want?<span class="ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="ans">Yes, in one click from your account. Access runs to the end of the period you have paid for, and any workflow you have already exported stays with you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <h2>Build it once.<br>Then never do it by hand again.</h2>
+      <a class="btn btn--sm" href="#membership" style="height:44px;padding:0 22px;font-size:15.5px;margin-top:26px">Join the Society</a>
+    </div>
+    <div class="foot-rule"></div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="AI Automation Society, home">
+          <span class="mk"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#phoenix"/></svg></span>
+          <span class="wm">AI Automation Society<small>Members' guild</small></span>
+        </a>
+        <p class="foot-tag">A room of people who ship automations <em>and post the numbers afterwards.</em></p>
+      </div>
+
+      <nav class="foot-col" aria-label="Society">
+        <h3>Society</h3>
+        <ul>
+          <li><a href="#inside">What you get</a></li>
+          <li><a href="#method">First thirty days</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#">Sign in</a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col legal" aria-label="Legal">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Code of conduct</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="copy"><span>© 2026 AI Automation Society</span><span>Brand guidelines v1.0</span></p>
+  </div>
+</footer>
+
+<!-- ============================ COOKIES ============================ -->
+<div class="cookie" id="cookie" role="region" aria-label="Cookie consent">
+  <p>We use cookies to measure how the site is used. Declining changes nothing about what you can read here.</p>
+  <div class="acts">
+    <button class="ref" type="button" data-cookie>Decline</button>
+    <button class="btn btn--sm" type="button" data-cookie>Accept</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Hero flame — the sine-band shader, drawn straight to WebGL.
+   Same maths as the three.js version: one wave, sampled three
+   times at slightly different x, so it splits into three hues.
+   Here the three hues are minium, gold leaf and verdigris, and
+   the result is drawn as ink on bone rather than light on black.
+   Tune it here.
+   ============================================================ */
+var FLAME = {
+  speed:      0.42,   // wave travel, in radians a second
+  xScale:     1.05,   // wavelength across the band
+  yScale:     0.46,   // how far the band swings up and down
+  distortion: 0.28,   // how far the three hues pull apart at the edges
+  glow:       0.055,  // thickness of the band
+  intensity:  0.80    // ink strength overall
+};
+
+(function flame() {
+  var canvas = document.getElementById('hero-flame');
+  if (!canvas) return;
+
+  var gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false })
+        || canvas.getContext('experimental-webgl', { alpha: true, antialias: false });
+  if (!gl) return;                       // no WebGL: the static ember stays, nothing breaks
+
+  var VERT = [
+    'attribute vec3 position;',
+    'void main(){ gl_Position = vec4(position, 1.0); }'
+  ].join('\n');
+
+  var FRAG = [
+    'precision highp float;',
+    'uniform vec2  resolution;',
+    'uniform float time;',
+    'uniform float xScale;',
+    'uniform float yScale;',
+    'uniform float distortion;',
+    'uniform float glow;',
+    'uniform float intensity;',
+    'uniform vec3  colA;',
+    'uniform vec3  colB;',
+    'uniform vec3  colC;',
+
+    /* the band, sampled three times at slightly different x.
+       the +glow*0.4 floor in the denominator replaces the 1/0 spike of the
+       original: the core stays bounded instead of clipping into stair steps */
+    'vec3 wave(vec2 p){',
+    '  float d  = length(p) * distortion;',
+    '  float yr = p.y + sin((p.x * (1.0 + d) + time) * xScale) * yScale;',
+    '  float yg = p.y + sin((p.x             + time) * xScale) * yScale;',
+    '  float yb = p.y + sin((p.x * (1.0 - d) + time) * xScale) * yScale;',
+    '  float f  = glow * 0.4;',
+    '  return vec3(glow / (abs(yr) + f), glow / (abs(yg) + f), glow / (abs(yb) + f));',
+    '}',
+
+    'void main(){',
+    '  vec2 p = (gl_FragCoord.xy * 2.0 - resolution) / min(resolution.x, resolution.y);',
+    '  float t = 2.0 / min(resolution.x, resolution.y);',   /* one pixel, in p units */
+
+    /* rotated-grid supersampling: four sub-samples kill the jaggies along the
+       edge of the band, which is where the whole thing looked coarse */
+    '  vec3 s = wave(p + vec2( 0.125,  0.375) * t)',
+    '         + wave(p + vec2( 0.375, -0.125) * t)',
+    '         + wave(p + vec2(-0.125, -0.375) * t)',
+    '         + wave(p + vec2(-0.375,  0.125) * t);',
+    '  s *= 0.25;',
+
+    /* additive light becomes ink: hue from the mix, weight from the strongest term */
+    '  vec3 ink = (colA * s.r + colB * s.g + colC * s.b) / (s.r + s.g + s.b + 1e-4);',
+    /* exponential roll-off instead of clamp — no flat clipped plateau */
+    '  float a = 1.0 - exp(-max(max(s.r, s.g), s.b) * intensity * 1.5);',
+
+    /* a quarter-step of noise, so the long soft falloff cannot band on 8-bit */
+    '  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);',
+    '  a += (n - 0.5) / 255.0;',
+
+    '  gl_FragColor = vec4(ink, clamp(a, 0.0, 1.0));',
+    '}'
+  ].join('\n');
+
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (gl.getShaderParameter(s, gl.COMPILE_STATUS)) return s;
+    console.warn('hero flame: shader failed to compile —', gl.getShaderInfoLog(s));
+    return null;
+  }
+
+  var prog = null, u = {}, ready = false, w = 0, h = 0;
+
+  /* everything the GPU holds lives in here, so a lost context can be
+     rebuilt from scratch rather than drawn into a dead program */
+  function build() {
+    var vs = compile(gl.VERTEX_SHADER, VERT);
+    var fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return false;
+
+    prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn('hero flame: program failed to link —', gl.getProgramInfoLog(prog));
+      return false;
+    }
+    gl.useProgram(prog);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -1, -1, 0,   1, -1, 0,  -1, 1, 0,
+       1, -1, 0,  -1,  1, 0,   1, 1, 0
+    ]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'position');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+
+    u = {};
+    ['resolution','time','xScale','yScale','distortion','glow','intensity','colA','colB','colC']
+      .forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
+
+    gl.uniform3f(u.colA, 0.871, 0.294, 0.133);   // minium    #DE4B22
+    gl.uniform3f(u.colB, 0.824, 0.639, 0.290);   // gold leaf #D2A34A
+    gl.uniform3f(u.colC, 0.235, 0.478, 0.431);   // verdigris #3C7A6E
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+
+    w = h = 0;        // force the next resize to re-upload the resolution
+    ready = true;
+    return true;
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cw = Math.max(1, Math.round(canvas.clientWidth  * dpr));
+    var ch = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (cw === w && ch === h) return;
+    w = canvas.width = cw;
+    h = canvas.height = ch;
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(u.resolution, w, h);
+  }
+
+  function draw(t) {
+    if (!ready) return;
+    gl.uniform1f(u.time, t);
+    gl.uniform1f(u.xScale, FLAME.xScale);
+    gl.uniform1f(u.yScale, FLAME.yScale);
+    gl.uniform1f(u.distortion, FLAME.distortion);
+    gl.uniform1f(u.glow, FLAME.glow);
+    gl.uniform1f(u.intensity, FLAME.intensity);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
+  if (!build()) return;
+  resize();
+
+  // reduced motion: one still frame of the same wave, no loop at all
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    draw(0.9);
+    window.addEventListener('resize', function () { resize(); draw(0.9); });
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; });
+    canvas.addEventListener('webglcontextrestored', function () {
+      if (build()) { resize(); draw(0.9); }
+    });
+    return;
+  }
+
+  var raf = null, start = performance.now(), onScreen = true;
+
+  function frame(now) {
+    resize();
+    draw((now - start) / 1000 * FLAME.speed);
+    raf = requestAnimationFrame(frame);
+  }
+  function run()  { if (raf === null && onScreen && !document.hidden) raf = requestAnimationFrame(frame); }
+  function stop() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } }
+
+  // only burn frames while the hero is actually on screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      onScreen ? run() : stop();
+    }, { threshold: 0 }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : run(); });
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; stop(); });
+  canvas.addEventListener('webglcontextrestored', function () {
+    if (build()) { resize(); start = performance.now(); run(); }
+  });
+  run();
+})();
+
+  // cookie banner
+  document.querySelectorAll('[data-cookie]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.getElementById('cookie').hidden = true;
+    });
+  });
+
+  // keep the hero showcase composition proportional at any width
+  var stage = document.querySelector('.showcase-inner');
+  if (stage && 'ResizeObserver' in window) {
+    var frame = stage.parentElement;
+    var fit = function () { stage.style.transform = 'scale(' + frame.clientWidth / 825 + ')'; };
+    new ResizeObserver(fit).observe(frame);
+    fit();
+  }
+
+  // scroll reveal — transform and opacity only
+  var items = document.querySelectorAll('.rise');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

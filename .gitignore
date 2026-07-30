@@ -1,0 +1,16 @@
+# Screenshot output from screenshot.mjs (~22 MB, regenerated on demand)
+temporary screenshots/
+
+# Reference + scratch material, not part of the live site
+yeldra.com_.png
+old-site.html
+yeldra-clone-backup.html
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

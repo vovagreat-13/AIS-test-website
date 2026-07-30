@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PYRA — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lacquer:#1B100E;
+    --soot:#120A09;
+    --minium:#DE4B22;
+    --gold:#D2A34A;
+    --gold-hi:#EFDCA4;
+    --gold-lo:#A9762C;
+    --verdigris:#3C7A6E;
+    --ash:#D9D2C6;
+    --bone:#F2EDE3;
+
+    --display:"Bodoni Moda",Didot,"Times New Roman",serif;
+    --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --util:"JetBrains Mono",ui-monospace,Consolas,monospace;
+
+    /* one spacing scale, used everywhere */
+    --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
+
+    --hair:rgba(217,210,198,.13);
+    --hair-gold:rgba(210,163,74,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    width:1600px;
+    background:
+      radial-gradient(70% 30% at 50% 0%, rgba(222,75,34,.13) 0%, rgba(222,75,34,0) 64%),
+      radial-gradient(60% 40% at 88% 22%, rgba(239,220,164,.07) 0%, rgba(239,220,164,0) 70%),
+      radial-gradient(90% 50% at 8% 78%, rgba(60,122,110,.10) 0%, rgba(60,122,110,0) 62%),
+      linear-gradient(178deg,#22140F 0%, var(--lacquer) 40%, var(--soot) 100%);
+    font-family:var(--body);
+    color:var(--ash);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+    opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .sheet{padding:var(--s6) 88px 72px}
+
+  /* ── masthead ─────────────────────────────────────────── */
+  .masthead{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    padding-bottom:var(--s4);border-bottom:1px solid var(--hair-gold);
+  }
+  .masthead .lock{display:flex;align-items:center;gap:22px}
+  .masthead .mk{width:74px;height:74px;color:var(--lacquer);fill:url(#fire)}
+  .masthead .mk svg{width:100%;height:100%;display:block}
+  .masthead .name{
+    font-family:var(--display);font-weight:700;font-size:44px;line-height:1;
+    letter-spacing:.26em;
+    background:linear-gradient(184deg,var(--gold-hi) 6%,var(--gold) 50%,var(--gold-lo) 98%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .masthead h1{
+    font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:-.01em;
+    color:rgba(217,210,198,.72);margin-top:10px;
+  }
+  .meta{text-align:right;font-family:var(--util);font-size:11px;line-height:2.1;
+        letter-spacing:.22em;text-transform:uppercase;color:rgba(217,210,198,.40)}
+  .meta b{color:rgba(210,163,74,.72);font-weight:500}
+
+  /* ── section scaffold ─────────────────────────────────── */
+  section{padding-top:var(--s6)}
+  .sec-head{
+    display:flex;align-items:baseline;gap:var(--s3);
+    padding-bottom:18px;margin-bottom:var(--s4);
+    border-bottom:1px solid var(--hair);
+  }
+  .sec-head .num{
+    font-family:var(--util);font-size:12px;font-weight:500;letter-spacing:.2em;
+    color:rgba(210,163,74,.68);
+  }
+  .sec-head h2{
+    font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.02em;
+    color:var(--ash);
+  }
+  .sec-head .note{
+    margin-left:auto;max-width:560px;text-align:right;
+    font-size:14px;line-height:1.7;color:rgba(217,210,198,.48);
+  }
+
+  /* ── 01 the mark ──────────────────────────────────────── */
+  .mark-row{display:grid;grid-template-columns:1fr 620px;gap:var(--s4);align-items:stretch}
+  .hero-tile{
+    position:relative;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:var(--s2);
+    padding:var(--s5) 0 var(--s4);
+    border:1px solid var(--hair-gold);
+    background:
+      radial-gradient(58% 50% at 50% 42%, rgba(222,75,34,.17) 0%, rgba(222,75,34,0) 66%),
+      linear-gradient(170deg,#231510,#160D0B);
+  }
+  .hero-tile .mk{
+    width:326px;height:326px;color:var(--lacquer);fill:url(#fire);
+    filter:drop-shadow(0 0 26px rgba(222,75,34,.28)) drop-shadow(0 14px 32px rgba(18,10,9,.8));
+  }
+  .hero-tile .mk svg{width:100%;height:100%;display:block}
+  .hero-tile .wm{
+    font-family:var(--display);font-weight:700;font-size:56px;line-height:1;
+    letter-spacing:.30em;text-indent:.30em;
+    background:linear-gradient(184deg,var(--gold-hi) 4%,var(--gold) 48%,var(--gold-lo) 98%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero-tile .tag{
+    font-family:var(--util);font-size:11px;letter-spacing:.4em;text-indent:.4em;
+    text-transform:uppercase;color:rgba(217,210,198,.5);
+  }
+
+  .spec{display:flex;flex-direction:column;gap:var(--s4)}
+  .spec h3{
+    font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.24em;
+    text-transform:uppercase;color:rgba(210,163,74,.7);margin-bottom:var(--s2);
+  }
+  .spec p{font-size:14px;line-height:1.7;color:rgba(217,210,198,.6)}
+
+  .clear{
+    position:relative;padding:52px;border:1px solid var(--hair);
+    display:flex;justify-content:center;
+    background:linear-gradient(170deg,#1F120F,#170E0C);
+  }
+  .clear .inner{
+    position:relative;display:inline-grid;place-items:center;
+    border:1px dashed rgba(210,163,74,.34);
+    padding:34px;
+  }
+  .clear .mk{width:150px;height:150px;color:var(--lacquer);fill:url(#fire)}
+  .clear .mk svg{width:100%;height:100%;display:block}
+  .clear .x{
+    position:absolute;font-family:var(--util);font-size:11px;letter-spacing:.14em;
+    color:rgba(210,163,74,.66);
+  }
+  .clear .x.t{top:16px;left:50%;transform:translateX(-50%)}
+  .clear .x.b{bottom:16px;left:50%;transform:translateX(-50%)}
+  .clear .x.l{left:20px;top:50%;transform:translateY(-50%)}
+  .clear .x.r{right:20px;top:50%;transform:translateY(-50%)}
+
+  .sizes{display:flex;align-items:flex-end;gap:var(--s3)}
+  .sizes figure{
+    width:160px;display:flex;flex-direction:column;align-items:center;gap:12px;
+    padding-bottom:2px;text-align:center;
+  }
+  .sizes .mk{color:var(--lacquer);fill:url(#fire)}
+  .sizes .mk svg{width:100%;height:100%;display:block}
+  .sizes figcaption{font-family:var(--util);font-size:10px;letter-spacing:.16em;
+                    color:rgba(217,210,198,.42)}
+
+  /* ── 02 variations ────────────────────────────────────── */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+  .tile{
+    height:290px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:var(--s2);
+    border:1px solid var(--hair);
+  }
+  .tile .mk{width:150px;height:150px}
+  .tile .mk.sm{width:104px;height:104px}
+  .tile .mk svg{width:100%;height:100%;display:block}
+  .tile .wm{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;
+            letter-spacing:.30em;text-indent:.30em}
+  .tile.on-lacquer{background:linear-gradient(170deg,#231510,#160D0B)}
+  .tile.on-bone{background:var(--bone)}
+  .tile.on-verdigris{background:linear-gradient(170deg,#3C7A6E,#2C5B52)}
+
+  .v-fire{fill:url(#fire);color:var(--lacquer)}
+  .v-ash{fill:var(--ash);color:var(--lacquer)}
+  .v-lacquer{fill:var(--lacquer);color:var(--lacquer)}
+  .v-bone{fill:var(--bone);color:#2C5B52}
+  .wm-gold{background:linear-gradient(184deg,var(--gold-hi) 4%,var(--gold) 48%,var(--gold-lo) 98%);
+           -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .wm-ash{color:var(--ash)}
+  .wm-lacquer{color:var(--lacquer)}
+
+  .lockup-h{display:flex;align-items:center;gap:22px}
+  .lockup-h .mk{width:112px;height:112px}
+  .seal{
+    width:186px;height:186px;border-radius:50%;
+    border:1px solid rgba(242,237,227,.5);
+    display:grid;place-items:center;
+  }
+  .seal .mk{width:120px;height:120px}
+
+  .caption{margin-top:14px;font-family:var(--util);font-size:11px;letter-spacing:.18em;
+           text-transform:uppercase;color:rgba(217,210,198,.5)}
+  .caption span{display:block;margin-top:6px;font-family:var(--body);font-size:13px;
+                letter-spacing:0;text-transform:none;color:rgba(217,210,198,.36);line-height:1.6}
+
+  /* ── 03 palette ───────────────────────────────────────── */
+  .grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2)}
+  .swatch .chip{
+    height:212px;border:1px solid var(--hair);
+    box-shadow:0 18px 40px -22px rgba(18,10,9,.9);
+  }
+  .swatch h4{
+    font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em;
+    margin:16px 0 8px;color:var(--ash);
+  }
+  .swatch dl{font-family:var(--util);font-size:11px;line-height:1.9;
+             letter-spacing:.06em;color:rgba(217,210,198,.5)}
+  .swatch dl dt{display:none}
+  .swatch p{margin-top:10px;font-size:12.5px;line-height:1.65;color:rgba(217,210,198,.38)}
+
+  /* ── 04 typography ───────────────────────────────────── */
+  .type-row{
+    display:grid;grid-template-columns:300px 1fr;gap:var(--s4);
+    padding:var(--s4) 0;border-bottom:1px solid var(--hair);
+  }
+  .type-row:first-of-type{padding-top:0}
+  .glyphs{line-height:.9;color:var(--ash)}
+  .glyphs.d{font-family:var(--display);font-size:120px;font-weight:600;letter-spacing:-.03em}
+  .glyphs.b{font-family:var(--body);font-size:104px;font-weight:500;letter-spacing:-.03em}
+  .glyphs.u{font-family:var(--util);font-size:92px;font-weight:500;letter-spacing:-.02em}
+  .type-info h3{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .type-info .roles{font-family:var(--util);font-size:11px;letter-spacing:.22em;
+                    text-transform:uppercase;color:rgba(210,163,74,.68);margin:10px 0 18px}
+  .type-info .sample-d{font-family:var(--display);font-size:38px;font-weight:400;
+                       letter-spacing:-.02em;color:rgba(217,210,198,.86);line-height:1.25}
+  .type-info .sample-b{font-size:16px;line-height:1.7;color:rgba(217,210,198,.6);max-width:760px}
+  .type-info .sample-u{font-family:var(--util);font-size:13px;line-height:2;
+                       letter-spacing:.08em;color:rgba(217,210,198,.6)}
+
+  .scale{
+    margin-top:var(--s4);width:100%;border-collapse:collapse;
+    font-family:var(--util);font-size:12px;
+  }
+  .scale th{
+    text-align:left;padding:0 0 12px;font-weight:500;letter-spacing:.2em;
+    text-transform:uppercase;font-size:10px;color:rgba(210,163,74,.6);
+    border-bottom:1px solid var(--hair);
+  }
+  .scale td{padding:13px 0;border-bottom:1px solid rgba(217,210,198,.06);
+            color:rgba(217,210,198,.62);letter-spacing:.04em}
+  .scale td:first-child{color:var(--ash)}
+
+  /* ── 05 iconography ──────────────────────────────────── */
+  .grid-8{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--s2)}
+  .icon-cell{
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    padding:26px 0 22px;border:1px solid var(--hair);
+    background:linear-gradient(170deg,rgba(35,21,16,.6),rgba(22,13,11,.6));
+  }
+  .icon-cell svg{width:34px;height:34px;color:var(--gold);display:block}
+  .icon-cell b{font-family:var(--util);font-size:10px;font-weight:400;letter-spacing:.18em;
+               text-transform:uppercase;color:rgba(217,210,198,.44)}
+  .icon-note{
+    margin-top:var(--s3);display:flex;gap:var(--s4);
+    font-family:var(--util);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:rgba(217,210,198,.38);
+  }
+  .icon-note span{color:rgba(210,163,74,.6)}
+
+  /* ── 06 buttons ──────────────────────────────────────── */
+  .btn-grid{display:grid;grid-template-columns:150px repeat(4,1fr);gap:var(--s3);align-items:center}
+  .btn-grid .col-h{
+    font-family:var(--util);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(210,163,74,.6);
+  }
+  .btn-grid .row-h{
+    font-family:var(--util);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(217,210,198,.5);
+  }
+  .btn{
+    font-family:var(--body);font-size:15px;font-weight:500;letter-spacing:.01em;
+    padding:14px 30px;border:1px solid transparent;border-radius:2px;
+    cursor:pointer;justify-self:start;
+    transition:transform .18s cubic-bezier(.2,.9,.3,1.25),
+               box-shadow .18s cubic-bezier(.2,.9,.3,1.25),
+               background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+  .btn.primary{
+    background:linear-gradient(180deg,#E7592F,#CE3E1C);color:#FFF1E4;
+    box-shadow:inset 0 1px 0 rgba(255,214,180,.34),
+               0 6px 18px -8px rgba(222,75,34,.6),
+               0 16px 34px -18px rgba(18,10,9,.95);
+  }
+  .btn.primary:hover,.btn.primary.is-hover{
+    background:linear-gradient(180deg,#F06736,#D9451F);transform:translateY(-1px);
+    box-shadow:inset 0 1px 0 rgba(255,214,180,.5),
+               0 10px 24px -8px rgba(222,75,34,.72),
+               0 20px 40px -18px rgba(18,10,9,.95);
+  }
+  .btn.primary:active,.btn.primary.is-active{
+    background:linear-gradient(180deg,#C13B1A,#A83115);transform:translateY(1px);
+    box-shadow:inset 0 2px 6px rgba(18,10,9,.55);
+  }
+
+  .btn.secondary{
+    background:transparent;border-color:rgba(210,163,74,.5);color:var(--gold-hi);
+  }
+  .btn.secondary:hover,.btn.secondary.is-hover{
+    border-color:var(--gold);background:rgba(210,163,74,.10);transform:translateY(-1px);
+    box-shadow:0 10px 24px -14px rgba(210,163,74,.5);
+  }
+  .btn.secondary:active,.btn.secondary.is-active{
+    background:rgba(210,163,74,.16);transform:translateY(1px);box-shadow:none;
+  }
+
+  .btn.ghost{background:transparent;color:rgba(217,210,198,.82);padding-left:6px;padding-right:6px}
+  .btn.ghost::after{
+    content:"";display:block;height:1px;margin-top:5px;
+    background:rgba(210,163,74,.5);transform:scaleX(0);transform-origin:left;
+    transition:transform .18s cubic-bezier(.2,.9,.3,1.25);
+  }
+  .btn.ghost:hover,.btn.ghost.is-hover{color:var(--gold-hi)}
+  .btn.ghost:hover::after,.btn.ghost.is-hover::after{transform:scaleX(1)}
+  .btn.ghost:active,.btn.ghost.is-active{color:var(--gold);transform:translateY(1px)}
+
+  .btn:disabled,.btn.is-disabled{
+    background:rgba(217,210,198,.06);border-color:transparent;
+    color:rgba(217,210,198,.26);box-shadow:none;transform:none;cursor:not-allowed;
+  }
+  .btn.is-disabled::after{display:none}
+  .btn.ghost:disabled,.btn.ghost.is-disabled{background:transparent}
+
+  .btn-note{
+    margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--hair);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);
+  }
+  .btn-note div h3{font-family:var(--util);font-size:11px;letter-spacing:.22em;
+                   text-transform:uppercase;color:rgba(210,163,74,.7);margin-bottom:10px}
+  .btn-note div p{font-size:13.5px;line-height:1.7;color:rgba(217,210,198,.5)}
+
+  /* ── colophon ────────────────────────────────────────── */
+  .colophon{
+    margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--hair-gold);
+    display:flex;justify-content:space-between;
+    font-family:var(--util);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(217,210,198,.32);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .btn{transition:none}
+    .btn.ghost::after{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── phoenix, engraved plume construction ────────────────────────────── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#F7E9BC"/>
+      <stop offset="34%"  stop-color="#E4BE68"/>
+      <stop offset="68%"  stop-color="#D98A3C"/>
+      <stop offset="100%" stop-color="#C7381B"/>
+    </linearGradient>
+
+    <!-- master plume: quill at the origin, spine curving right, tip ~96 units up -->
+    <g id="quill" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+       vector-effect="non-scaling-stroke">
+      <path d="M0 -4 C-8 -36 -2 -70 16 -96 C26 -68 24 -34 12 -2 Z"/>
+      <path d="M6 -8 C0 -38 4 -66 15 -90" fill="none" opacity=".34"
+            vector-effect="non-scaling-stroke"/>
+    </g>
+
+    <g id="ph-half">
+      <use href="#quill" transform="translate(147 155) rotate(12) scale(1 .98)"/>
+      <use href="#quill" transform="translate(149 151) rotate(24) scale(1 1.08)"/>
+      <use href="#quill" transform="translate(151 147) rotate(37) scale(1 1.14)"/>
+      <use href="#quill" transform="translate(153 143) rotate(50) scale(1 1.12)"/>
+      <use href="#quill" transform="translate(154 139) rotate(63) scale(1 1.00)"/>
+      <use href="#quill" transform="translate(155 135) rotate(76) scale(.98 .87)"/>
+      <use href="#quill" transform="translate(150 188) rotate(168) scale(.85 .92)"/>
+      <use href="#quill" transform="translate(153 186) rotate(148) scale(.85 .86)"/>
+      <use href="#quill" transform="translate(156 183) rotate(128) scale(.80 .76)"/>
+    </g>
+  </defs>
+
+  <symbol id="phoenix" viewBox="0 0 300 300">
+    <use href="#ph-half"/>
+    <use href="#ph-half" transform="translate(300,0) scale(-1,1)"/>
+    <path d="M150 192 C140 185 135 171 135 157 C135 143 142 132 150 129
+             C158 132 165 143 165 157 C165 171 160 185 150 192 Z"
+          stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <g stroke="currentColor" stroke-width="1.4" fill="none" opacity=".26" stroke-linecap="round">
+      <path d="M145 145 C143 155 143 166 146 176"/>
+      <path d="M155 145 C157 155 157 166 154 176"/>
+    </g>
+    <path d="M143 136 C140 121 142 105 148 95 C144 84 149 72 159 71
+             C167 70 173 77 173 85 L195 88 L172 96
+             C168 100 161 103 156 100 C155 111 156 123 159 136 Z"
+          stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+          vector-effect="non-scaling-stroke"/>
+    <use href="#quill" transform="translate(148 80) rotate(-30) scale(-.44 .50)"/>
+    <use href="#quill" transform="translate(153 74) rotate(-13) scale(-.46 .58)"/>
+    <use href="#quill" transform="translate(160 71) rotate(4)   scale(-.40 .46)"/>
+    <circle cx="165" cy="85" r="2.4" fill="currentColor" stroke="none" opacity=".85"/>
+  </symbol>
+</svg>
+
+<div class="sheet">
+
+  <!-- ══ masthead ══════════════════════════════════════════════════════ -->
+  <div class="masthead">
+    <div>
+      <div class="lock">
+        <div class="mk"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+        <div>
+          <div class="name">PYRA</div>
+          <h1>Brand guidelines</h1>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <div>Fire-worked glass &amp; stoneware</div>
+      <div>Version <b>1.0</b> — issued 2026</div>
+      <div>Plate 02 of 02</div>
+    </div>
+  </div>
+
+  <!-- ══ 01 the mark ═══════════════════════════════════════════════════ -->
+  <section>
+    <header class="sec-head">
+      <span class="num">01</span>
+      <h2>The mark</h2>
+      <p class="note">One plume, drawn once and placed nineteen times, builds the whole bird —
+        wings, tail and crest are the same curve at different angles.</p>
+    </header>
+
+    <div class="mark-row">
+      <div class="hero-tile">
+        <div class="mk"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+        <div class="wm">PYRA</div>
+        <div class="tag">Fire-worked glass &amp; stoneware</div>
+      </div>
+
+      <div class="spec">
+        <div>
+          <h3>Clear space</h3>
+          <div class="clear">
+            <span class="x t">x</span><span class="x b">x</span>
+            <span class="x l">x</span><span class="x r">x</span>
+            <div class="inner">
+              <div class="mk"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+            </div>
+          </div>
+          <p style="margin-top:14px">Keep clear space of <b>x</b> on all four sides, where x is the
+            height of the centre crest plume. Nothing crosses it — no type, no rules, no image edge.</p>
+        </div>
+
+        <div>
+          <h3>Minimum size</h3>
+          <div class="sizes">
+            <figure>
+              <div class="mk" style="width:72px;height:72px">
+                <svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+              <figcaption>24 mm — print</figcaption>
+            </figure>
+            <figure>
+              <div class="mk" style="width:48px;height:48px">
+                <svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+              <figcaption>32 px — screen</figcaption>
+            </figure>
+            <figure>
+              <div class="mk" style="width:32px;height:32px">
+                <svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+              <figcaption>24 px — floor</figcaption>
+            </figure>
+          </div>
+          <p style="margin-top:18px">Below 32 px the engraved rib lines close up. Use the one-colour
+            mark, and drop the wordmark rather than shrinking it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 02 variations ═════════════════════════════════════════════════ -->
+  <section>
+    <header class="sec-head">
+      <span class="num">02</span>
+      <h2>Logo variations</h2>
+      <p class="note">Six approved forms. The gradient mark is the default; every other version
+        exists for a constraint, not for variety.</p>
+    </header>
+
+    <div class="grid-3">
+      <div>
+        <div class="tile on-lacquer">
+          <div class="mk v-fire"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+          <div class="wm wm-gold">PYRA</div>
+        </div>
+        <p class="caption">Primary — vertical lockup
+          <span>Default. Covers, signage, packaging faces.</span></p>
+      </div>
+
+      <div>
+        <div class="tile on-lacquer">
+          <div class="lockup-h">
+            <div class="mk v-fire"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+            <div class="wm wm-gold" style="font-size:34px">PYRA</div>
+          </div>
+        </div>
+        <p class="caption">Horizontal lockup
+          <span>Letterheads, web headers, anything wider than it is tall.</span></p>
+      </div>
+
+      <div>
+        <div class="tile on-lacquer">
+          <div class="mk v-fire" style="width:184px;height:184px">
+            <svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+        </div>
+        <p class="caption">Mark alone
+          <span>App icons, kiln stamps, favicons — where PYRA is already named.</span></p>
+      </div>
+
+      <div>
+        <div class="tile on-lacquer">
+          <div class="mk v-ash"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+          <div class="wm wm-ash">PYRA</div>
+        </div>
+        <p class="caption">One colour — ash on lacquer
+          <span>Newsprint, single-ink jobs, laser etching.</span></p>
+      </div>
+
+      <div>
+        <div class="tile on-bone">
+          <div class="mk v-lacquer"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+          <div class="wm wm-lacquer">PYRA</div>
+        </div>
+        <p class="caption">One colour — lacquer on bone
+          <span>Light grounds. Linework closes into a solid silhouette.</span></p>
+      </div>
+
+      <div>
+        <div class="tile on-verdigris">
+          <div class="seal">
+            <div class="mk v-bone"><svg viewBox="0 0 300 300"><use href="#phoenix"/></svg></div>
+          </div>
+        </div>
+        <p class="caption">Seal — bone on verdigris
+          <span>Impressed into the foot of every fired piece.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 palette ════════════════════════════════════════════════════ -->
+  <section>
+    <header class="sec-head">
+      <span class="num">03</span>
+      <h2>Brand palette</h2>
+      <p class="note">Named after the pigments and oxides they came from. Lacquer carries the page;
+        minium is the only colour allowed to shout.</p>
+    </header>
+
+    <div class="grid-6">
+      <div class="swatch">
+        <div class="chip" style="background:#1B100E"></div>
+        <h4>Lacquer</h4>
+        <dl><dt>Hex</dt><dd>#1B100E</dd><dt>RGB</dt><dd>27 · 16 · 14</dd></dl>
+        <p>Ground for everything. Warm, never neutral black.</p>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#120A09"></div>
+        <h4>Soot</h4>
+        <dl><dt>Hex</dt><dd>#120A09</dd><dt>RGB</dt><dd>18 · 10 · 9</dd></dl>
+        <p>Recesses and shadow tint. Deepest value in the system.</p>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#DE4B22"></div>
+        <h4>Minium</h4>
+        <dl><dt>Hex</dt><dd>#DE4B22</dd><dt>RGB</dt><dd>222 · 75 · 34</dd></dl>
+        <p>Primary action, live kiln, one accent per screen.</p>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#D2A34A"></div>
+        <h4>Gold leaf</h4>
+        <dl><dt>Hex</dt><dd>#D2A34A</dd><dt>RGB</dt><dd>210 · 163 · 74</dd></dl>
+        <p>The mark, hairlines, section numbers. Metallic, not yellow.</p>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#3C7A6E"></div>
+        <h4>Verdigris</h4>
+        <dl><dt>Hex</dt><dd>#3C7A6E</dd><dt>RGB</dt><dd>60 · 122 · 110</dd></dl>
+        <p>Cool counterweight. Seals, glaze charts, quiet panels.</p>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#D9D2C6"></div>
+        <h4>Ash</h4>
+        <dl><dt>Hex</dt><dd>#D9D2C6</dd><dt>RGB</dt><dd>217 · 210 · 198</dd></dl>
+        <p>Body text on dark. Bone (#F2EDE3) for light grounds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 04 typography ═════════════════════════════════════════════════ -->
+  <section>
+    <header class="sec-head">
+      <span class="num">04</span>
+      <h2>Typography</h2>
+      <p class="note">A didone for the name, a grotesque for the sentence, a monospace for anything
+        measured. Never set a heading in the body face.</p>
+    </header>
+
+    <div class="type-row">
+      <div class="glyphs d">Aa</div>
+      <div class="type-info">
+        <h3>Bodoni Moda</h3>
+        <p class="roles">Display — 600 / 700 — tracking −0.03 em to +0.30 em</p>
+        <p class="sample-d">Fired at 1280 °C, cooled for nineteen hours.</p>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="glyphs b">Aa</div>
+      <div class="type-info">
+        <h3>Archivo</h3>
+        <p class="roles">Body — 400 / 500 / 600 — line-height 1.7</p>
+        <p class="sample-b">Every piece leaves the kiln once. We load cold, fire through the night
+          and open the door two days later, when the chamber has come back down to room
+          temperature. What comes out is what there is — glass takes the flame differently every
+          time, and we do not correct it afterwards.</p>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="glyphs u">Aa</div>
+      <div class="type-info">
+        <h3>JetBrains Mono</h3>
+        <p class="roles">Utility — 400 / 500 — tracking +0.18 em, uppercase</p>
+        <p class="sample-u">KILN 02 · CONE 10 · 1280 °C · HOLD 00:40<br>
+          BATCH 2026–041 · SODA-LIME · 12 PIECES</p>
+      </div>
+    </div>
+
+    <table class="scale">
+      <thead>
+        <tr><th>Role</th><th>Face</th><th>Size / line</th><th>Weight</th><th>Tracking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Wordmark</td><td>Bodoni Moda</td><td>126 / 1.0</td><td>700</td><td>+0.30 em</td></tr>
+        <tr><td>Display</td><td>Bodoni Moda</td><td>56 / 1.1</td><td>600</td><td>−0.03 em</td></tr>
+        <tr><td>Section</td><td>Bodoni Moda</td><td>34 / 1.2</td><td>600</td><td>−0.02 em</td></tr>
+        <tr><td>Body</td><td>Archivo</td><td>16 / 1.7</td><td>400</td><td>0</td></tr>
+        <tr><td>Label</td><td>JetBrains Mono</td><td>11 / 1.4</td><td>500</td><td>+0.22 em</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══ 05 iconography ════════════════════════════════════════════════ -->
+  <section>
+    <header class="sec-head">
+      <span class="num">05</span>
+      <h2>Iconography</h2>
+      <p class="note">Drawn on the same 24 grid with the same 1.5 stroke as the plume rib, so an
+        icon set beside the mark reads as one hand.</p>
+    </header>
+
+    <div class="grid-8">
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.2 2.8C12.6 6 10.6 7.7 9 9.6 7.6 11.2 6.5 12.7 6.5 15
+                   6.5 18.3 9 21 12.3 21c3.3 0 5.7-2.6 5.7-5.9 0-2.6-1.5-4-2.9-5.6
+                   -1.3-1.5-2.5-3-2.9-4.7Z"/>
+          <path d="M12.6 12.4c.3 1.6-.9 2.4-1.6 3.3-.5.7-.8 1.3-.8 2.1 0 1.6 1.1 2.7 2.5 2.7
+                   1.4 0 2.4-1.1 2.4-2.6 0-1.2-.6-1.9-1.3-2.6-.6-.6-1.1-1.5-1.2-2.9Z"
+                opacity=".5"/>
+        </svg>
+        <b>Flame</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 20V11a7.5 7.5 0 0 1 15 0v9"/>
+          <path d="M9.5 20v-6h5v6"/><path d="M3 20h18"/>
+        </svg>
+        <b>Kiln</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.6 3.2C9.8 5.9 5.5 12.5 7 20.9c7.3-1.7 11.7-8.2 10.6-17.7Z"/>
+          <path d="M16.3 4.8C11.7 8.6 8.5 14.2 7.4 20.5"/>
+        </svg>
+        <b>Plume</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.6l1.7 7.7 7.7 1.7-7.7 1.7L12 21.4l-1.7-7.7L2.6 12l7.7-1.7Z"/>
+        </svg>
+        <b>Ember</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 20h18"/><path d="M6.8 20a5.2 5.2 0 0 1 10.4 0"/>
+          <path d="M12 5.2v2.4M5.7 8.2l1.7 1.7M18.3 8.2l-1.7 1.7"/>
+        </svg>
+        <b>Sunrise</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 3.4v5.4M12 15.2v5.4M3.4 12h5.4M15.2 12h5.4" opacity=".5"/>
+        </svg>
+        <b>Wheel</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3.5h6"/>
+          <path d="M10 3.5c0 2.7-2.7 3.7-3.5 6.8-1 4 1 10.2 5.5 10.2s6.5-6.2 5.5-10.2
+                   C16.7 7.2 14 6.2 14 3.5"/>
+        </svg>
+        <b>Vessel</b>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4.2l3.4 14.3H8.6L12 4.2Z"/><path d="M6 18.5h12"/>
+        </svg>
+        <b>Cone</b>
+      </div>
+    </div>
+
+    <p class="icon-note">
+      <span>Grid</span> 24 × 24 &nbsp;·&nbsp;
+      <span>Stroke</span> 1.5, round cap &amp; join &nbsp;·&nbsp;
+      <span>Colour</span> gold leaf on dark, lacquer on light &nbsp;·&nbsp;
+      <span>Never</span> filled, never two-tone
+    </p>
+  </section>
+
+  <!-- ══ 06 buttons ════════════════════════════════════════════════════ -->
+  <section>
+    <header class="sec-head">
+      <span class="num">06</span>
+      <h2>Button style</h2>
+      <p class="note">Three levels, 2 px radius, one action per view. Labels name the outcome —
+        “Fire the kiln”, never “Submit”.</p>
+    </header>
+
+    <div class="btn-grid">
+      <span></span>
+      <span class="col-h">Default</span>
+      <span class="col-h">Hover</span>
+      <span class="col-h">Pressed</span>
+      <span class="col-h">Disabled</span>
+
+      <span class="row-h">Primary</span>
+      <button class="btn primary">Fire the kiln</button>
+      <button class="btn primary is-hover">Fire the kiln</button>
+      <button class="btn primary is-active">Fire the kiln</button>
+      <button class="btn primary is-disabled" disabled>Fire the kiln</button>
+
+      <span class="row-h">Secondary</span>
+      <button class="btn secondary">Save the batch</button>
+      <button class="btn secondary is-hover">Save the batch</button>
+      <button class="btn secondary is-active">Save the batch</button>
+      <button class="btn secondary is-disabled" disabled>Save the batch</button>
+
+      <span class="row-h">Ghost</span>
+      <button class="btn ghost">Cancel</button>
+      <button class="btn ghost is-hover">Cancel</button>
+      <button class="btn ghost is-active">Cancel</button>
+      <button class="btn ghost is-disabled" disabled>Cancel</button>
+    </div>
+
+    <div class="btn-note">
+      <div>
+        <h3>Depth</h3>
+        <p>Primary sits on a warm inner highlight and two tinted shadows — one minium, one lacquer.
+          Never a flat grey drop shadow.</p>
+      </div>
+      <div>
+        <h3>Motion</h3>
+        <p>Only transform and opacity move: 1 px up on hover, 1 px down on press, spring easing over
+          180 ms. Reduced motion removes it.</p>
+      </div>
+      <div>
+        <h3>Focus</h3>
+        <p>Keyboard focus draws a 2 px gold-leaf ring at 3 px offset. It is never removed, on any
+          level, on any ground.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <span>PYRA — brand guidelines v1.0</span>
+    <span>Plate 02 of 02 — MMXXVI</span>
+  </div>
+
+</div>
+</body>
+</html>

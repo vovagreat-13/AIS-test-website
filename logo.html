@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PYRA — Logo Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Archivo:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lacquer:#1B100E;
+    --soot:#120A09;
+    --minium:#DE4B22;
+    --gold:#D2A34A;
+    --gold-hi:#EFDCA4;
+    --gold-lo:#A9762C;
+    --verdigris:#3C7A6E;
+    --ash:#D9D2C6;
+
+    --display:"Bodoni Moda",Didot,"Times New Roman",serif;
+    --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --util:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--lacquer);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .plate{
+    position:relative;
+    width:1600px;height:1100px;
+    overflow:hidden;
+    background:
+      radial-gradient(58% 46% at 50% 40%, rgba(222,75,34,.20) 0%, rgba(222,75,34,0) 62%),
+      radial-gradient(38% 30% at 50% 34%, rgba(239,220,164,.14) 0%, rgba(239,220,164,0) 70%),
+      radial-gradient(120% 90% at 50% 116%, rgba(60,122,110,.13) 0%, rgba(60,122,110,0) 58%),
+      linear-gradient(176deg,#22140F 0%, var(--lacquer) 46%, var(--soot) 100%);
+  }
+  /* engraved paper tooth */
+  .plate::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    opacity:.055;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* hairline inner border, like a proof plate */
+  .rule-frame{
+    position:absolute;inset:54px;
+    border:1px solid rgba(217,210,198,.10);
+  }
+  .rule-frame::before{
+    content:"";position:absolute;inset:9px;
+    border:1px solid rgba(210,163,74,.14);
+  }
+
+  .stack{
+    position:relative;height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:0;
+  }
+
+  .mark{
+    color:#1B100E;
+    width:660px;height:660px;
+    filter:
+      drop-shadow(0 0 34px rgba(222,75,34,.30))
+      drop-shadow(0 18px 44px rgba(18,10,9,.85));
+  }
+  .mark svg{width:100%;height:100%;display:block}
+
+  .wordmark{
+    margin-top:14px;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:126px;
+    line-height:1;
+    letter-spacing:.30em;
+    text-indent:.30em;            /* optical centering vs trailing tracking */
+    background:linear-gradient(184deg,var(--gold-hi) 4%, var(--gold) 46%, var(--gold-lo) 96%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+
+  .divider{
+    margin:26px 0 20px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .divider i{
+    display:block;width:96px;height:1px;
+    background:linear-gradient(90deg,rgba(210,163,74,0),rgba(210,163,74,.55));
+  }
+  .divider i + i{transform:scaleX(-1)}
+  .divider b{
+    width:5px;height:5px;transform:rotate(45deg);
+    background:var(--minium);
+    box-shadow:0 0 12px rgba(222,75,34,.9);
+  }
+
+  .tagline{
+    font-family:var(--util);
+    font-size:13px;font-weight:500;
+    letter-spacing:.42em;text-indent:.42em;
+    color:rgba(217,210,198,.62);
+    text-transform:uppercase;
+  }
+
+  /* registration / crop marks */
+  .reg{position:absolute;width:26px;height:26px;opacity:.42}
+  .reg span{position:absolute;background:rgba(217,210,198,.55)}
+  .reg span:first-child{left:0;top:0;width:26px;height:1px}
+  .reg span:last-child{left:0;top:0;width:1px;height:26px}
+  .reg.tl{left:28px;top:28px}
+  .reg.tr{right:28px;top:28px;transform:scaleX(-1)}
+  .reg.bl{left:28px;bottom:28px;transform:scaleY(-1)}
+  .reg.br{right:28px;bottom:28px;transform:scale(-1,-1)}
+
+  .stamp{
+    position:absolute;
+    font-family:var(--util);font-size:11px;letter-spacing:.24em;
+    color:rgba(217,210,198,.34);text-transform:uppercase;
+  }
+  .stamp.left{left:82px;bottom:76px}
+  .stamp.right{right:82px;bottom:76px}
+  .stamp.top{left:50%;top:76px;transform:translateX(-50%);color:rgba(210,163,74,.42)}
+</style>
+</head>
+<body>
+
+<!-- ── phoenix, engraved line construction ─────────────────────────────── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- hot at the quill, pale at the tip: every feather is graded along its own axis -->
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#F7E9BC"/>
+      <stop offset="34%"  stop-color="#E4BE68"/>
+      <stop offset="68%"  stop-color="#D98A3C"/>
+      <stop offset="100%" stop-color="#C7381B"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="150" cy="140" r="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#E0562A" stop-opacity=".32"/>
+      <stop offset="55%"  stop-color="#DE4B22" stop-opacity=".09"/>
+      <stop offset="100%" stop-color="#DE4B22" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- master plume: quill at the origin, spine curving right, tip ~96 units up.
+         Broad enough to overlap its neighbours, so a wing reads as one mass. -->
+    <g id="quill" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+       vector-effect="non-scaling-stroke">
+      <path d="M0 -4 C-8 -36 -2 -70 16 -96 C26 -68 24 -34 12 -2 Z"/>
+      <path d="M6 -8 C0 -38 4 -66 15 -90" fill="none" opacity=".34"
+            vector-effect="non-scaling-stroke"/>
+    </g>
+
+    <!-- one half of the bird, mirrored across x=150 -->
+    <g id="ph-half">
+      <!-- wing: six overlapping plumes, opening from the shoulder up and out -->
+      <use href="#quill" transform="translate(147 155) rotate(12) scale(1 .98)"/>
+      <use href="#quill" transform="translate(149 151) rotate(24) scale(1 1.08)"/>
+      <use href="#quill" transform="translate(151 147) rotate(37) scale(1 1.14)"/>
+      <use href="#quill" transform="translate(153 143) rotate(50) scale(1 1.12)"/>
+      <use href="#quill" transform="translate(154 139) rotate(63) scale(1 1.00)"/>
+      <use href="#quill" transform="translate(155 135) rotate(76) scale(.98 .87)"/>
+      <!-- tail: the same plume, turned over and swept down -->
+      <use href="#quill" transform="translate(150 188) rotate(168) scale(.85 .92)"/>
+      <use href="#quill" transform="translate(153 186) rotate(148) scale(.85 .86)"/>
+      <use href="#quill" transform="translate(156 183) rotate(128) scale(.80 .76)"/>
+    </g>
+  </defs>
+
+  <symbol id="phoenix" viewBox="0 0 300 300">
+    <rect x="0" y="0" width="300" height="286" fill="url(#ember)" stroke="none"/>
+
+    <use href="#ph-half"/>
+    <use href="#ph-half" transform="translate(300,0) scale(-1,1)"/>
+
+    <!-- body -->
+    <path d="M150 192 C140 185 135 171 135 157 C135 143 142 132 150 129
+             C158 132 165 143 165 157 C165 171 160 185 150 192 Z"
+          stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <!-- breast hatching, engraved over the fill -->
+    <g stroke="currentColor" stroke-width="1.4" fill="none" opacity=".26" stroke-linecap="round">
+      <path d="M145 145 C143 155 143 166 146 176"/>
+      <path d="M155 145 C157 155 157 166 154 176"/>
+    </g>
+
+    <!-- neck, head and beak as one silhouette -->
+    <path d="M143 136 C140 121 142 105 148 95 C144 84 149 72 159 71
+             C167 70 173 77 173 85 L195 88 L172 96
+             C168 101 161 103 156 100 C155 111 156 123 159 136 Z"
+          stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+          vector-effect="non-scaling-stroke"/>
+    <!-- crest: three short plumes crowning the skull -->
+    <use href="#quill" transform="translate(148 80) rotate(-30) scale(-.44 .50)"/>
+    <use href="#quill" transform="translate(153 74) rotate(-13) scale(-.46 .58)"/>
+    <use href="#quill" transform="translate(160 71) rotate(4)   scale(-.40 .46)"/>
+    <!-- eye, punched out of the fill -->
+    <circle cx="165" cy="85" r="2.4" fill="currentColor" stroke="none" opacity=".85"/>
+  </symbol>
+</svg>
+
+<div class="plate">
+  <div class="rule-frame"></div>
+
+  <div class="reg tl"><span></span><span></span></div>
+  <div class="reg tr"><span></span><span></span></div>
+  <div class="reg bl"><span></span><span></span></div>
+  <div class="reg br"><span></span><span></span></div>
+
+  <p class="stamp top">Primary mark</p>
+
+  <div class="stack">
+    <div class="mark" style="fill:url(#fire)">
+      <svg viewBox="0 0 300 300"><use href="#phoenix"/></svg>
+    </div>
+    <h1 class="wordmark">PYRA</h1>
+    <div class="divider"><i></i><b></b><i></i></div>
+    <p class="tagline">Fire-worked glass &amp; stoneware</p>
+  </div>
+
+  <p class="stamp left">Plate 01 — proof</p>
+  <p class="stamp right">MMXXVI</p>
+</div>
+
+</body>
+</html>
